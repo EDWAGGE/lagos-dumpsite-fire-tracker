@@ -1,7 +1,7 @@
 """Download NASA satellite fire spots for Lagos, keep those on dumpsites,
 save them to docs/fires.json, and send Telegram alerts for new ones.
 Original code. Idea credit: Bakoteh Fire Watch (The Gambia)."""
-import csv, io, json, math, os, sys, urllib.request, urllib.parse
+import csv, io, json, math, os, sys, datetime, urllib.request, urllib.parse
 
 BOX = "2.70,6.35,4.35,6.70"          # west,south,east,north = Lagos
 SOURCES = ["VIIRS_NOAA20_NRT", "VIIRS_SNPP_NRT"]
@@ -15,7 +15,7 @@ def metres(lat1, lon1, lat2, lon2):
          math.cos(lat1*p)*math.cos(lat2*p)*math.sin((lon2-lon1)*p/2)**2)
     return 12742000 * math.asin(math.sqrt(a))
 
-def download(key, source, days=2):
+def download(key, source, days=3):
     url = f"https://firms.modaps.eosdis.nasa.gov/api/area/csv/{key}/{source}/{BOX}/{days}"
     with urllib.request.urlopen(url, timeout=60) as r:
         return list(csv.DictReader(io.StringIO(r.read().decode())))
@@ -53,6 +53,10 @@ def main():
                 break
     history += new
     json.dump(history, open(OUT, "w"), indent=1)
+    sp = os.path.join(HERE, "docs", "status.json")
+    now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")
+    start = json.load(open(sp)).get("tracking_since", now[:10]) if os.path.exists(sp) else now[:10]
+    json.dump({"updated": now, "tracking_since": start}, open(sp, "w"))
     for site in sorted({n["site"] for n in new}):
         n = [x for x in new if x["site"] == site]
         telegram(f"🔥 Satellite fire spot at {site} dumpsite: {len(n)} new detection(s), "

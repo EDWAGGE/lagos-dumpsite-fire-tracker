@@ -1,26 +1,179 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lagos Dumpsite Fire Tracker</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<style>body{margin:0;font-family:system-ui,sans-serif}header{padding:12px 16px;background:#1b2a2f;color:#fff}
-h1{margin:0;font-size:1.2rem}#map{height:60vh}#t{padding:12px 16px;overflow-x:auto}
-table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left}small{color:#bbb}</style></head>
-<body><header><h1>Lagos Dumpsite Fire Tracker</h1>
-<small>Satellite heat spots (NASA VIIRS) on Lagos dumpsites. Satellites miss underground and under-cloud fires.</small></header>
-<div id="map"></div><div id="t"></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<meta name="description" content="Satellite-detected fires on Lagos dumpsites, updated every 3 hours from NASA data.">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<style>
+:root{--paper:#f5f1e8;--card:#fbf9f4;--ink:#1c1a17;--mute:#6b665c;--line:#ddd6c6;--fire:#b8330a;--site:#2f5d50}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.serif{font-family:Georgia,"Times New Roman",serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:54px}
+.brand{font-weight:700;font-size:.74rem;line-height:1.25;letter-spacing:.09em;text-transform:uppercase}
+.brand i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--fire);margin-right:8px}
+.btn{white-space:nowrap;background:var(--ink);color:#fff;text-decoration:none;font-size:.85rem;font-weight:600;padding:8px 14px;border-radius:999px}
+.hero{padding:44px 0 30px}
+.kicker{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+.big{font-family:Georgia,serif;font-size:clamp(5rem,26vw,9rem);line-height:.9;margin:0;color:var(--fire);font-weight:400}
+.hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.4rem,5vw,2rem);line-height:1.25;margin:14px 0 12px;max-width:680px}
+.meta{color:var(--mute);font-size:.88rem;margin:0}
+.note{margin-top:16px;padding:12px 14px;background:var(--card);border-left:3px solid var(--site);font-size:.92rem;max-width:680px}
+section{padding:30px 0;border-top:1px solid var(--line)}
+h2{font-family:Georgia,serif;font-weight:400;font-size:1.5rem;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:.92rem}
+#map{height:55vh;min-height:320px;max-height:520px;border:1px solid var(--line);border-radius:6px}
+.leaflet-tile-pane{filter:grayscale(.85) contrast(.95) sepia(.1)}
+.sites{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.site{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
+.site h3{margin:0 0 10px;font-size:1rem}
+.nums{display:flex;gap:18px;margin-bottom:12px}
+.nums b{display:block;font-family:Georgia,serif;font-size:1.9rem;font-weight:400;line-height:1.1}
+.nums span{font-size:.74rem;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+svg.bars{width:100%;height:54px;display:block}
+.axis{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mute);margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:600}
+td,th{padding:9px 6px;border-bottom:1px solid var(--line)}
+.empty{color:var(--mute);padding:14px 0}
+.cols{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.cols p,.cols li{font-size:.95rem;margin:0 0 10px}
+.cols ul{padding-left:18px;margin:0}
+@media(min-width:860px){
+ .wrap{padding:0 32px}
+ .hero{padding:72px 0 52px}
+ .hero .wrap{display:grid;grid-template-columns:auto 1fr;column-gap:56px;align-items:end}
+ .hero .kicker{grid-column:1/-1}
+ .big{font-size:11rem}
+ .hero h1{font-size:2.3rem;margin-top:0}
+ .hero .meta,.hero .note{grid-column:2}
+ .hero #note{margin-top:14px}
+ section{padding:52px 0}
+ h2{font-size:1.8rem}
+ #map{height:520px}
+ .sites{grid-template-columns:repeat(3,1fr)}
+ .site{padding:22px}
+ svg.bars{height:72px}
+}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:.84rem}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><span class="brand"><i></i>Lagos Dumpsite Fire Tracker</span>
+<a class="btn" href="https://t.me/lagos_dump_fire">Telegram alerts</a></div></nav>
+
+<header class="hero"><div class="wrap">
+ <p class="kicker">Last 30 days · satellite detections</p>
+ <p class="big" id="total">–</p>
+ <h1 id="headline">Loading the latest satellite data…</h1>
+ <p class="meta" id="meta"></p>
+ <div class="note" id="note" hidden></div>
+</div></header>
+
+<section><div class="wrap">
+ <h2>Where the fires are</h2>
+ <p class="sub">Green circles mark the monitored dumpsites. Red dots are heat spots seen by satellite. Tap one for details.</p>
+ <div id="map"></div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Dumpsite by dumpsite</h2>
+ <p class="sub">Each bar is one day over the last 30 days. A tall bar means more heat spots that day.</p>
+ <div class="sites" id="sites"></div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Latest detections</h2>
+ <div id="recent"></div>
+</div></section>
+
+<section><div class="wrap cols">
+ <div>
+  <h2>Why this matters</h2>
+  <p>Burning waste releases smoke full of fine particles and toxic gases. People living and working around a dumpsite breathe it, and nobody keeps a public record of how often it happens.</p>
+  <p>A steady record of dates and places gives residents, journalists and officials something concrete to point to.</p>
+ </div>
+ <div>
+  <h2>How it works, and its limits</h2>
+  <ul>
+   <li>NASA's VIIRS satellites report heat spots about 375 m wide. This site checks them every 3 hours.</li>
+   <li>A spot counts only if it falls inside a dumpsite circle plus a small margin, and its confidence is not "low".</li>
+   <li><b>It misses</b> fires burning underground and fires hidden by cloud, so a zero does not prove a dump is safe.</li>
+   <li>A hot roof or industrial flare next to a dump can cause a false alarm.</li>
+   <li>Site circles are approximate. Counts start on the tracking date shown above.</li>
+  </ul>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ Fire data: NASA FIRMS (VIIRS). Map: © OpenStreetMap contributors. The approach is inspired by Bakoteh Fire Watch in The Gambia. Code: <a href="https://github.com/edwagge/lagos-dumpsite-fire-tracker">GitHub</a>.
+</div></footer>
+
+<script src="vendor/leaflet/leaflet.js"></script>
 <script>
-const map=L.map('map').setView([6.55,3.4],10);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
-Promise.all([fetch('sites.json').then(r=>r.json()),fetch('fires.json').then(r=>r.json())]).then(([sites,fires])=>{
- const count={};fires.forEach(f=>count[f.site]=(count[f.site]||0)+1);
- sites.forEach(s=>L.circle([s.lat,s.lon],{radius:s.radius_m,color:'#2a7',weight:2}).addTo(map)
-   .bindPopup(`<b>${s.name}</b><br>${count[s.name]||0} fire spots recorded`));
- fires.forEach(f=>L.circleMarker([f.lat,f.lon],{radius:6,color:'#d33',fillOpacity:.7}).addTo(map)
-   .bindPopup(`${f.site}<br>${f.date} ${f.time} UTC<br>Strength ${f.frp} MW`));
- const rows=sites.map(s=>{const m=new Date().toISOString().slice(0,7);
-  const n=fires.filter(f=>f.site==s.name);
-  return `<tr><td>${s.name}</td><td>${n.filter(f=>f.date.startsWith(m)).length}</td><td>${n.length}</td></tr>`}).join('');
- document.getElementById('t').innerHTML=`<table><tr><th>Dumpsite</th><th>Fire spots this month</th><th>Total recorded</th></tr>${rows}</table>`;
+const DAY=864e5, today=new Date().toISOString().slice(0,10);
+const dkey=t=>new Date(t).toISOString().slice(0,10);
+const get=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
+const fmtDate=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const fmtTime=t=>t.padStart(4,'0').replace(/(\d\d)(\d\d)/,'$1:$2');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+Promise.all([get('sites.json'),get('fires.json'),get('status.json')]).then(([sites,fires,status])=>{
+ sites=sites||[];fires=fires||[];
+ const days=[...Array(30)].map((_,i)=>dkey(Date.now()-(29-i)*DAY));
+ const inWin=fires.filter(f=>f.date>=days[0]);
+ document.getElementById('total').textContent=inWin.length;
+
+ const active=[...new Set(inWin.map(f=>f.site))];
+ document.getElementById('headline').textContent = inWin.length===0
+  ? 'No satellite-detected fire on a monitored Lagos dumpsite in the last 30 days.'
+  : `Satellite heat spots detected on ${active.length} of ${sites.length} monitored Lagos dumpsites: ${active.join(', ')}.`;
+
+ const since=status&&status.tracking_since;
+ let meta=[];
+ if(status&&status.updated)meta.push('Last checked '+new Date(status.updated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}));
+ if(since)meta.push('Tracking since '+fmtDate(since));
+ document.getElementById('meta').textContent=meta.join(' · ');
+ if(since&&since>days[0]){const n=document.getElementById('note');n.hidden=false;
+  n.textContent='Tracking only began on '+fmtDate(since)+', so this count covers days since then, not a full 30.';}
+
+ // map
+ const map=L.map('map',{scrollWheelZoom:false}).setView([6.58,3.6],10);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+ const grp=[];
+ sites.forEach(s=>{const c=L.circle([s.lat,s.lon],{radius:s.radius_m,color:'#2f5d50',weight:2,fillOpacity:.15}).addTo(map)
+  .bindTooltip(s.name,{permanent:true,direction:'top',offset:[0,-4]});grp.push(c);
+  L.circleMarker([s.lat,s.lon],{radius:15,color:'#2f5d50',weight:2,fill:false}).addTo(map);});
+ fires.forEach(f=>L.circleMarker([f.lat,f.lon],{radius:6,color:'#7a1f04',weight:1,fillColor:'#b8330a',fillOpacity:.85}).addTo(map)
+  .bindPopup(`<b>${esc(f.site)}</b><br>${fmtDate(f.date)}, ${fmtTime(f.time)} UTC<br>Heat strength ${f.frp} MW`));
+ if(grp.length)map.fitBounds(L.featureGroup(grp).getBounds().pad(.25));
+
+ // site cards
+ const month=today.slice(0,7);
+ document.getElementById('sites').innerHTML=sites.map(s=>{
+  const mine=fires.filter(f=>f.site===s.name);
+  const per=days.map(d=>mine.filter(f=>f.date===d).length), max=Math.max(1,...per);
+  const bars=per.map((n,i)=>{const h=n?Math.max(6,n/max*50):2;
+   return `<rect x="${i*10+1}" y="${54-h}" width="7" height="${h}" rx="1" fill="${n?'#b8330a':'#ddd6c6'}"/>`}).join('');
+  const last=mine.length?mine.map(f=>f.date).sort().pop():null;
+  return `<div class="site"><h3>${esc(s.name)}</h3>
+   <div class="nums"><div><b>${mine.filter(f=>f.date.startsWith(month)).length}</b><span>this month</span></div>
+   <div><b>${mine.length}</b><span>all time</span></div></div>
+   <svg class="bars" viewBox="0 0 300 54" preserveAspectRatio="none" role="img" aria-label="Daily detections, last 30 days">${bars}</svg>
+   <div class="axis"><span>30 days ago</span><span>${last?'Last: '+fmtDate(last):'No fire recorded'}</span></div></div>`}).join('');
+
+ // recent
+ const rec=[...fires].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,10);
+ document.getElementById('recent').innerHTML=rec.length
+  ?`<table><tr><th>Dumpsite</th><th>Date</th><th>Time (UTC)</th><th>Heat</th></tr>${rec.map(f=>`<tr><td>${esc(f.site)}</td><td>${fmtDate(f.date)}</td><td>${fmtTime(f.time)}</td><td>${f.frp} MW</td></tr>`).join('')}</table>`
+  :'<p class="empty">Nothing detected yet. This list fills in automatically when the satellite sees a fire on a dumpsite.</p>';
 });
-</script></body></html>
+</script>
+</body>
+</html>
