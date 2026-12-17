@@ -65,4 +65,5 @@ def main():
         telegram("✅ Test message from the Lagos Dumpsite Fire Tracker. Alerts are working.")
     print(f"{len(new)} new fire spots on dumpsites")
 
-main()
+if __name__ == "__main__":
+    main()

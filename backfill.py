@@ -1,13 +1,7 @@
 """One-off: load NASA's fire archive (VIIRS) for the dumpsites into docs/fires.json.
 Original code. Run through the 'Load fire history' GitHub workflow."""
 import csv, io, json, os, sys, time, datetime as dt, urllib.request
-sys.argv = sys.argv[:1]
-import importlib.util
-spec = importlib.util.spec_from_file_location("ff", os.path.join(os.path.dirname(os.path.abspath(__file__)), "fetch_fires.py"))
-# reuse helpers without running main(): read the file and exec only the helper part
-src = open(spec.origin).read().split("\ndef main()")[0]
-ns = {"__name__": "ff"}; exec(src, ns)
-metres, BOX, BUFFER_M, HERE, OUT = ns["metres"], ns["BOX"], ns["BUFFER_M"], ns["HERE"], ns["OUT"]
+from fetch_fires import metres, BOX, BUFFER_M, HERE, OUT
 
 KEY = os.environ["FIRMS_KEY"]
 SOURCES = [("VIIRS_SNPP_SP", dt.date(2015, 1, 1)), ("VIIRS_NOAA20_SP", dt.date(2018, 1, 1)),
