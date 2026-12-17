@@ -55,8 +55,10 @@ def main():
     json.dump(history, open(OUT, "w"), indent=1)
     sp = os.path.join(HERE, "docs", "status.json")
     now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes")
-    start = json.load(open(sp)).get("tracking_since", now[:10]) if os.path.exists(sp) else now[:10]
-    json.dump({"updated": now, "tracking_since": start}, open(sp, "w"))
+    st = json.load(open(sp)) if os.path.exists(sp) else {}
+    st["updated"] = now
+    st.setdefault("tracking_since", now[:10])
+    json.dump(st, open(sp, "w"))
     for site in sorted({n["site"] for n in new}):
         n = [x for x in new if x["site"] == site]
         telegram(f"🔥 Satellite fire spot at {site} dumpsite: {len(n)} new detection(s), "

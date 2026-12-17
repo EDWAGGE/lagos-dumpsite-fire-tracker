@@ -144,7 +144,7 @@ Promise.all([get('sites.json'),get('fires.json'),get('status.json')]).then(([sit
  const since=status&&status.tracking_since;
  let meta=[];
  if(status&&status.updated)meta.push('Last checked '+new Date(status.updated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}));
- if(since)meta.push('Tracking since '+fmtDate(since));
+ if(since)meta.push((status.history_from?'Records from ':'Tracking since ')+fmtDate(since));
  document.getElementById('meta').textContent=meta.join(' · ');
  if(since&&since>days[0]&&!(status&&status.history_from)){const n=document.getElementById('note');n.hidden=false;
   n.textContent='Tracking only began on '+fmtDate(since)+', so this count covers days since then, not a full 30.';}
