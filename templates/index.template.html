@@ -43,17 +43,17 @@
  <section aria-labelledby="map-h">
   <h2 id="map-h">Monitored sites &amp; thermal detections</h2>
   <div class="mapbar">
-   <label><input type="checkbox" id="t-buffer"> Show 450 m buffer</label>
-   <label><input type="checkbox" id="t-all"> Show all records since {{FROM}}</label>
+   <label><input type="checkbox" id="t-buffer"> Show buffer zone (possible off-site burns)</label>
+   <label><input type="checkbox" id="t-all" checked> Show all records since {{FROM}}</label>
   </div>
   <div id="map" role="region" aria-label="Map of monitored dumpsites and satellite heat detections. The detections table below lists the same data." tabindex="0">
    <p class="nomap">The map needs JavaScript. The tables below hold the same data.</p>
   </div>
-  <p class="fine">Red points: detections in the last 30 days (size shows intensity). Hollow points: older records. Outlines: site boundaries.</p>
+  <p class="fine">Solid red: detections in the last 12 months (size shows intensity). Hollow: older records. Outlines: site boundaries; dashed: 450 m buffer zone.</p>
   <div class="scroll">
   <table class="data" id="register">
    <caption class="sr">Site register</caption>
-   <thead><tr><th scope="col">Site</th><th scope="col">Area</th><th scope="col">Monitoring</th><th scope="col">Centre (lat, lon)</th><th scope="col">Boundary source</th><th scope="col">Operating status</th><th scope="col" class="r">Fire days, 30 d</th><th scope="col" class="r">On record</th></tr></thead>
+   <thead><tr><th scope="col">Site</th><th scope="col">Area</th><th scope="col">Operating status</th><th scope="col">Centre (lat, lon)</th><th scope="col">Boundary source</th><th scope="col" class="r">Fire days, 12 mo</th><th scope="col" class="r">On record</th><th scope="col" class="r">Night detections</th><th scope="col">Last detection</th></tr></thead>
    <tbody>
 {{SITES_TABLE}}
    </tbody>
@@ -63,11 +63,11 @@
  </section>
 
  <section aria-labelledby="log-h">
-  <h2 id="log-h">30-day activity log</h2>
-  <p class="fine nomargin">One square per day. Red marks a fire day.</p>
-  <div class="log">
-{{ACTIVITY}}
+  <h2 id="log-h">Activity log</h2>
+  <div class="seg" role="group" aria-label="Time range" hidden>
+   <button type="button" data-view="30d" aria-pressed="false">30 days</button><button type="button" data-view="12m" aria-pressed="true">12 months</button><button type="button" data-view="all" aria-pressed="false">All time</button>
   </div>
+{{ACTIVITY}}
  </section>
 
  <section aria-labelledby="det-h" id="detections">
@@ -76,7 +76,7 @@
   <table class="data sortable">
    <caption class="sr">Satellite heat detections inside monitored sites, newest first</caption>
    <thead><tr>
-    <th scope="col" data-type="text">Date / time (WAT)</th><th scope="col" data-type="text">Site</th><th scope="col" data-type="text">Satellite</th><th scope="col" data-type="text">Confidence</th><th scope="col" data-type="num" class="r">Intensity, FRP (MW)</th>
+    <th scope="col" data-type="text">Date / time (WAT)</th><th scope="col" data-type="text">Site</th><th scope="col" data-type="text">Pass</th><th scope="col" data-type="text">Zone</th><th scope="col" data-type="text">Satellite</th><th scope="col" data-type="text">Confidence</th><th scope="col" data-type="num" class="r">Intensity, FRP (MW)</th>
    </tr></thead>
    <tbody>
 {{DETECTIONS}}
@@ -95,8 +95,10 @@
  <section aria-labelledby="m-h" class="method">
   <h2 id="m-h">Methodology &amp; caveats</h2>
   <ul>
-   <li><b>Source.</b> Thermal detections from the VIIRS instruments on the Suomi NPP, NOAA-20 and NOAA-21 satellites, via NASA FIRMS. Each detection is a pixel of about 375 m. Live data is checked every three hours; history comes from NASA's archive.</li>
-   <li><b>Matching.</b> A detection counts if its centre falls inside a site boundary plus a 450 m buffer. Low-confidence detections are dropped.</li>
+   <li><b>Source.</b> Thermal detections from the VIIRS instruments on the Suomi NPP, NOAA-20 and NOAA-21 satellites, via NASA FIRMS. Each detection is a pixel of about 375 m. Live data from all three is checked every three hours. History comes from NASA's archive, which covers Suomi NPP and NOAA-20; NOAA-21 is included from its recent near-real-time feed.</li>
+   <li><b>Matching.</b> A detection counts if its centre falls inside a site boundary plus a 450 m buffer. Low-confidence detections are dropped. The Zone column says whether it fell inside the boundary or only in the buffer, where it may be an off-site burn.</li>
+   <li><b>Day and night.</b> Satellites pass at about 02:00 and 14:00 WAT. Night detections point to burning waste. Afternoon detections in the dry season (December to April) may be bush or farm burning nearby.</li>
+   <li><b>Epe.</b> No landfill outline exists in OpenStreetMap, so Epe uses an approximate circle. Its detections are all afternoon passes in the dry season. Treat them as unconfirmed.</li>
    <li><b>Boundaries.</b> Taken from OpenStreetMap where a matching landfill polygon exists. Otherwise an approximate circle centred on where satellite heat clusters. The register above says which. Neither is an official survey.</li>
    <li><b>Undercount.</b> A satellite passes a few times a day. It cannot see fires under cloud or smoke haze, or burning below the surface. A count here is a minimum.</li>
    <li><b>False alarms.</b> Industrial flares, incinerators and hot metal roofs near a site can trigger a detection.</li>

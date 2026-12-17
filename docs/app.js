@@ -26,6 +26,18 @@
     });
   });
 
+  /* ---- activity range toggle ---- */
+  var seg = $(".seg");
+  if (seg) {
+    seg.hidden = false;
+    seg.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        seg.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        document.querySelectorAll(".logpanel").forEach(function (p) { p.hidden = p.dataset.view !== b.dataset.view; });
+      });
+    });
+  }
+
   /* ---- map ---- */
   if (!window.L || !$("#map")) return;
   var VERMILION = "#C43B21", MOSS = "#3F5A43", INK = "#161614";
@@ -42,7 +54,7 @@
       attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>'
     }).addTo(map);
 
-    var cutoff = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+    var cutoff = new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10);
     var hotSites = {};
     fires.forEach(function (f) { if (f.date >= cutoff) hotSites[f.site] = true; });
 
@@ -61,7 +73,7 @@
     });
     if (boundaries.getLayers().length) map.fitBounds(boundaries.getBounds().pad(.2));
 
-    var recent = L.featureGroup().addTo(map), old = L.featureGroup();
+    var recent = L.featureGroup().addTo(map), old = L.featureGroup().addTo(map);
     fires.forEach(function (f) {
       var isNew = f.date >= cutoff, r = 4 + Math.min(8, Math.sqrt(f.frp || 1) * 1.6);
       var m = L.circleMarker([f.lat, f.lon], isNew

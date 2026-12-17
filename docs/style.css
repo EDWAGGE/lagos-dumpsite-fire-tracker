@@ -64,6 +64,7 @@ table.data{width:100%;border-collapse:collapse;font-size:14px}
 .data th.r,.data td.r{text-align:right;padding-right:0;padding-left:10px}
 .data thead th{font:500 11px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--slate);border-bottom:1px solid var(--ink);vertical-align:bottom;white-space:normal}
 .data tbody th{font-weight:600}
+.data td.wrap{white-space:normal;min-width:220px;max-width:320px}
 .data .empty{color:var(--slate);padding:18px 0}
 .sortable thead th button{all:unset;cursor:pointer;display:inline-flex;gap:5px;align-items:center;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
 .sortable thead th button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -71,6 +72,10 @@ table.data{width:100%;border-collapse:collapse;font-size:14px}
 .sortable th[aria-sort=descending] button:after{content:"▼";font-size:8px}
 .bar{display:inline-block;height:8px;background:var(--moss);margin-right:8px;vertical-align:baseline}
 
+.seg{display:inline-flex;border:1px solid var(--ink);margin:0 0 14px}
+.seg button{font:500 12px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;background:transparent;color:var(--ink);border:0;border-right:1px solid var(--ink);padding:8px 12px;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .log{border-top:1px solid var(--rule)}
 .logrow{display:grid;grid-template-columns:1fr auto;grid-template-areas:"name n" "strip strip";gap:6px 12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
 .logname{grid-area:name;font-weight:600}
