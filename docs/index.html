@@ -2,212 +2,219 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lagos Dumpsite Fire Tracker</title>
-<meta name="description" content="Last detection 15 Apr 2026 at Epe, 246 days ago. Last night-time detection: 20 Dec 2025 at Olusosun. Fire days on record since 1 Jan 2015: Olusosun 11, Solous II &amp; III 3, Epe 37.">
+<meta name="description" content="No fire detected on a monitored Lagos dumpsite since 15 Apr 2026. The latest detection was at Epe, 246 days ago, during a day pass. The last night-time detection, the stronger sign of burning waste, was at Olusosun on 20 Dec 2025. Fire days on record since 1 Jan 2015: Olusosun 11, Solous II &amp; III 3, Epe 37.">
 <link rel="canonical" href="https://edwagge.github.io/lagos-dumpsite-fire-tracker/">
 <meta property="og:title" content="Lagos Dumpsite Fire Tracker">
-<meta property="og:description" content="Last detection 15 Apr 2026 at Epe, 246 days ago. Last night-time detection: 20 Dec 2025 at Olusosun. Fire days on record since 1 Jan 2015: Olusosun 11, Solous II &amp; III 3, Epe 37.">
+<meta property="og:description" content="No fire detected on a monitored Lagos dumpsite since 15 Apr 2026. The latest detection was at Epe, 246 days ago, during a day pass. The last night-time detection, the stronger sign of burning waste, was at Olusosun on 20 Dec 2025. Fire days on record since 1 Jan 2015: Olusosun 11, Solous II &amp; III 3, Epe 37.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#F6F4EF">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Lagos Dumpsite Fire Tracker", "description": "Satellite (NASA FIRMS VIIRS) heat detections inside monitored Lagos dumpsite boundaries. Last detection 15 Apr 2026 at Epe, 246 days ago. Last night-time detection: 20 Dec 2025 at Olusosun. Fire days on record since 1 Jan 2015: Olusosun 11, Solous II & III 3, Epe 37.", "url": "https://edwagge.github.io/lagos-dumpsite-fire-tracker/", "dateModified": "2026-12-17T20:33+01:00", "spatialCoverage": "Lagos, Nigeria", "temporalCoverage": "2015-01-01/2026-12-17", "isBasedOn": "https://firms.modaps.eosdis.nasa.gov/", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://edwagge.github.io/lagos-dumpsite-fire-tracker/fires.csv"}, {"@type": "DataDownload", "encodingFormat": "application/geo+json", "contentUrl": "https://edwagge.github.io/lagos-dumpsite-fire-tracker/sites.geojson"}]}</script>
+<meta name="theme-color" content="#FFFFFF">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Lagos Dumpsite Fire Tracker", "description": "Satellite (NASA FIRMS VIIRS) heat detections inside monitored Lagos dumpsite boundaries. No fire detected on a monitored Lagos dumpsite since 15 Apr 2026. The latest detection was at Epe, 246 days ago, during a day pass. The last night-time detection, the stronger sign of burning waste, was at Olusosun on 20 Dec 2025. Fire days on record since 1 Jan 2015: Olusosun 11, Solous II & III 3, Epe 37.", "url": "https://edwagge.github.io/lagos-dumpsite-fire-tracker/", "dateModified": "2026-12-17T20:33+01:00", "spatialCoverage": "Lagos, Nigeria", "temporalCoverage": "2015-01-01/2026-12-17", "isBasedOn": "https://firms.modaps.eosdis.nasa.gov/", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://edwagge.github.io/lagos-dumpsite-fire-tracker/fires.csv"}, {"@type": "DataDownload", "encodingFormat": "application/geo+json", "contentUrl": "https://edwagge.github.io/lagos-dumpsite-fire-tracker/sites.geojson"}]}</script>
 <script>document.documentElement.className+=" js"</script>
-<link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/public-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#pane">Skip to incident log</a>
+<a class="skip" href="#panel">Skip to briefing</a>
 
-<header class="top">
- <h1 class="title">Lagos Dumpsite Fire Tracker</h1>
- <p class="stat num">
-  <span>Last checked: <b>17 DEC 2026, 20:33 WAT</b></span>
-  <span class="lastdet"><i class="dot" aria-hidden="true"></i>Last detection: <b>15 APR 2026 · EPE · 246 D AGO</b></span>
- </p>
- <nav class="links" aria-label="Data and alerts">
-  <a href="fires.csv" download>fires.csv</a>
-  <a href="https://t.me/lagos_dump_fire">Telegram</a>
-  <a href="https://github.com/edwagge/lagos-dumpsite-fire-tracker">GitHub</a>
- </nav>
+<header class="mast">
+ <div class="mast-in">
+  <div class="brand">
+   <h1 class="title">Lagos Dumpsite Fire Tracker</h1>
+   <p class="standfirst">Satellite thermal detections across major Lagos landfills, updated every three hours from NASA FIRMS.</p>
+  </div>
+  <nav class="links" aria-label="Data and alerts">
+   <a href="fires.csv" download>fires.csv</a>
+   <a href="https://t.me/lagos_dump_fire">Telegram</a>
+   <a href="https://github.com/edwagge/lagos-dumpsite-fire-tracker">GitHub</a>
+  </nav>
+ </div>
+ <p class="metastrip num"><span>Last checked: 17 Dec 2026, 20:33 WAT</span><span>Last detection: 15 Apr 2026 · Epe · 246 days ago</span></p>
 </header>
 
-<main class="bench">
- <div class="mapwrap">
-  <div id="map" role="region" aria-label="Map of monitored dumpsites and satellite heat detections. The incident log lists the same detections." tabindex="0">
-   <p class="nomap">The map needs JavaScript. The incident log and site register hold the same data.</p>
+<main class="work">
+ <section class="mapcol" aria-label="Map">
+  <div class="focus" role="group" aria-label="Focus the map on a site">
+   <button type="button" data-focus="all" aria-pressed="true">All Lagos</button>
+   <button type="button" data-focus="olusosun" aria-pressed="false">Olusosun</button>
+   <button type="button" data-focus="solous" aria-pressed="false">Solous II &amp; III</button>
+   <button type="button" data-focus="epe" aria-pressed="false">Epe <span aria-hidden="true">→</span></button>
   </div>
-
-  <details class="layers" open>
-   <summary>Layers</summary>
-   <form id="layers" aria-label="Map layers and filters">
-    <fieldset><legend>Boundary</legend>
-     <label><input type="checkbox" name="poly" checked> Polygon</label>
-     <label><input type="checkbox" name="buffer"> Buffer, 450 m</label>
-    </fieldset>
-    <fieldset><legend>Overpass</legend>
-     <label><input type="checkbox" name="pass" value="Night" checked> Night <small>~02:00</small></label>
-     <label><input type="checkbox" name="pass" value="Day" checked> Day <small>~14:00</small></label>
-    </fieldset>
-    <fieldset><legend>Satellite</legend>
-     <label><input type="checkbox" name="sat" value="SNPP" checked> SNPP</label>
-     <label><input type="checkbox" name="sat" value="NOAA-20" checked> NOAA-20</label>
-     <label><input type="checkbox" name="sat" value="NOAA-21" checked> NOAA-21</label>
-    </fieldset>
-    <fieldset><legend>Zone</legend>
-     <label><input type="checkbox" name="zone" value="Inside polygon" checked> Inside polygon</label>
-     <label><input type="checkbox" name="zone" value="Buffer zone" checked> Buffer zone <small>possible off-site</small></label>
-     <label><input type="checkbox" name="zone" value="Approx. boundary" checked> Approx. boundary</label>
-    </fieldset>
-   </form>
-  </details>
-
-  <div class="legend" aria-hidden="true">
-   <span><i class="k k-hot"></i>Detection, last 12 months</span>
-   <span><i class="k k-old"></i>Older</span>
-   <span><i class="k k-poly"></i>Site polygon</span>
-   <span><i class="k k-buf"></i>Buffer</span>
+  <div id="map" role="region" aria-label="Map of monitored dumpsites and satellite heat detections. The Recent Log lists the same detections." tabindex="0">
+   <p class="nomap">The map needs JavaScript. The briefing and log hold the same information.</p>
   </div>
- </div>
-
- <aside class="pane" id="pane" aria-label="Incident log and site details">
-  <button type="button" class="handle" aria-expanded="false" aria-controls="pane" hidden><span></span>Log, sites &amp; method</button>
-
-  <div class="panehead">
-   <div class="range" role="group" aria-label="Time range">
-    <button type="button" data-range="30" aria-pressed="false">30D</button><button type="button" data-range="365" aria-pressed="false">1Y</button><button type="button" data-range="all" aria-pressed="true">All</button>
+  <form class="layerstrip" id="layers" aria-label="Map layers">
+   <div class="lrow">
+    <label><input type="checkbox" name="poly" checked> Boundary</label>
+    <label><input type="checkbox" name="buffer"> 450 m buffer</label>
+    <span class="sep" aria-hidden="true"></span>
+    <label><input type="checkbox" name="pass" value="Night" checked> Night</label>
+    <label><input type="checkbox" name="pass" value="Day" checked> Day</label>
+    <button type="button" class="more" aria-expanded="false" aria-controls="morefilters">More filters</button>
    </div>
-   <div class="tabs" role="tablist" aria-label="Panel">
-    <button type="button" role="tab" id="t-log" aria-controls="p-log" aria-selected="true">Incident log</button>
-    <button type="button" role="tab" id="t-sites" aria-controls="p-sites" aria-selected="false">Sites</button>
-    <button type="button" role="tab" id="t-method" aria-controls="p-method" aria-selected="false">Method</button>
+   <div class="lrow extra" id="morefilters" hidden>
+    <span class="lbl">Satellite</span>
+    <label><input type="checkbox" name="sat" value="SNPP" checked> SNPP</label>
+    <label><input type="checkbox" name="sat" value="NOAA-20" checked> NOAA-20</label>
+    <label><input type="checkbox" name="sat" value="NOAA-21" checked> NOAA-21</label>
+    <span class="sep" aria-hidden="true"></span>
+    <span class="lbl">Zone</span>
+    <label><input type="checkbox" name="zone" value="Inside polygon" checked> Inside</label>
+    <label><input type="checkbox" name="zone" value="Buffer zone" checked> Buffer</label>
+    <label><input type="checkbox" name="zone" value="Approx. boundary" checked> Approx.</label>
    </div>
+   <p class="key" aria-hidden="true"><span><i class="k k-n"></i>Night or last 12 months</span><span><i class="k k-d"></i>Older day pass</span><span><i class="k k-c"></i>Confirmed boundary</span><span><i class="k k-a"></i>Approx. boundary</span><span class="sz">Size = fire intensity (FRP)</span></p>
+  </form>
+ </section>
+
+ <aside class="panel" id="panel" aria-label="Briefing">
+  <div class="tabs" role="tablist" aria-label="Briefing sections">
+   <button type="button" role="tab" id="t-over" aria-controls="p-over" aria-selected="true">Overview</button>
+   <button type="button" role="tab" id="t-log" aria-controls="p-log" aria-selected="false">Recent Log</button>
+   <button type="button" role="tab" id="t-how" aria-controls="p-how" aria-selected="false">How it works</button>
   </div>
 
-  <section id="p-log" role="tabpanel" aria-labelledby="t-log" class="panel">
-   <p class="meta num"><span id="logcount">80</span> detections · newest first · times WAT · FRP in MW</p>
-   <div class="feedhead num" aria-hidden="true"><span>Date / time</span><span>Site</span><span>Pass</span><span class="r">FRP</span></div>
-   <ol class="feed" id="feed">
-<li><button type="button" class="row" data-id="2026-04-15-1315-6.6131-3.9779"><span class="t num">15 Apr 2026 14:15</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num hot">1.6</span></button></li>
-<li><button type="button" class="row" data-id="2026-02-05-1308-6.6073-3.9783"><span class="t num">05 Feb 2026 14:08</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num hot">1.6</span></button></li>
-<li><button type="button" class="row" data-id="2026-01-24-1312-6.6011-3.9796"><span class="t num">24 Jan 2026 14:12</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num hot">6.7</span></button></li>
-<li><button type="button" class="row" data-id="2025-12-20-123-6.5912-3.3819"><span class="t num">20 Dec 2025 02:23</span><span class="s">Olusosun</span><span class="b b-night">Night</span><span class="f num hot">0.8</span></button></li>
-<li><button type="button" class="row" data-id="2025-01-30-1338-6.6071-3.9698"><span class="t num">30 Jan 2025 14:38</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">3.3</span></button></li>
-<li><button type="button" class="row" data-id="2024-04-02-1319-6.6013-3.9821"><span class="t num">02 Apr 2024 14:19</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">8.5</span></button></li>
-<li><button type="button" class="row" data-id="2024-03-17-1319-6.6037-3.9776"><span class="t num">17 Mar 2024 14:19</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">4.1</span></button></li>
-<li><button type="button" class="row" data-id="2024-02-19-1325-6.6045-3.9775"><span class="t num">19 Feb 2024 14:25</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">2.4</span></button></li>
-<li><button type="button" class="row" data-id="2024-02-04-1306-6.6028-3.9813"><span class="t num">04 Feb 2024 14:06</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">16.6</span></button></li>
-<li><button type="button" class="row" data-id="2024-01-16-1312-6.5960-3.9721"><span class="t num">16 Jan 2024 14:12</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">2.0</span></button></li>
-<li><button type="button" class="row" data-id="2024-01-10-1325-6.5961-3.9712"><span class="t num">10 Jan 2024 14:25</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">7.9</span></button></li>
-<li><button type="button" class="row" data-id="2023-12-23-118-6.5643-3.2549"><span class="t num">23 Dec 2023 02:18</span><span class="s">Solous II &amp; III</span><span class="b b-night">Night</span><span class="f num">2.6</span></button></li>
-<li><button type="button" class="row" data-id="2023-02-25-1306-6.6015-3.9730"><span class="t num">25 Feb 2023 14:06</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">11.1</span></button></li>
-<li><button type="button" class="row" data-id="2023-02-14-1312-6.6116-3.9689"><span class="t num">14 Feb 2023 14:12</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">5.2</span></button></li>
-<li><button type="button" class="row" data-id="2023-01-01-1337-6.6093-3.9761"><span class="t num">01 Jan 2023 14:37</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">2.7</span></button></li>
-<li><button type="button" class="row" data-id="2022-02-19-1312-6.6024-3.9673"><span class="t num">19 Feb 2022 14:12</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">2.1</span></button></li>
-<li><button type="button" class="row" data-id="2021-07-05-1306-6.6008-3.3741"><span class="t num">05 Jul 2021 14:06</span><span class="s">Olusosun</span><span class="b b-day">Day</span><span class="f num">3.1</span></button></li>
-<li><button type="button" class="row" data-id="2021-05-01-1235-6.6084-3.9677"><span class="t num">01 May 2021 13:35</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">3.3</span></button></li>
-<li><button type="button" class="row" data-id="2021-04-15-1324-6.6003-3.9853"><span class="t num">15 Apr 2021 14:24</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">2.5</span></button></li>
-<li><button type="button" class="row" data-id="2021-04-15-1234-6.5977-3.9847"><span class="t num">15 Apr 2021 13:34</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">5.9</span></button></li>
-<li><button type="button" class="row" data-id="2021-03-09-1318-6.6090-3.9761"><span class="t num">09 Mar 2021 14:18</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">11.5</span></button></li>
-<li><button type="button" class="row" data-id="2021-03-08-1337-6.5973-3.9752"><span class="t num">08 Mar 2021 14:37</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">6.6</span></button></li>
-<li><button type="button" class="row" data-id="2021-03-08-1337-6.5977-3.9781"><span class="t num">08 Mar 2021 14:37</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">7.3</span></button></li>
-<li><button type="button" class="row" data-id="2021-03-08-1247-6.5943-3.9765"><span class="t num">08 Mar 2021 13:47</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">1.9</span></button></li>
-<li><button type="button" class="row" data-id="2021-03-08-1247-6.5956-3.9785"><span class="t num">08 Mar 2021 13:47</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">2.3</span></button></li>
-<li><button type="button" class="row" data-id="2021-03-06-1325-6.6048-3.9664"><span class="t num">06 Mar 2021 14:25</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">1.8</span></button></li>
-<li><button type="button" class="row" data-id="2021-02-18-1325-6.5991-3.9784"><span class="t num">18 Feb 2021 14:25</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">2.9</span></button></li>
-<li><button type="button" class="row" data-id="2021-01-03-1337-6.6025-3.9785"><span class="t num">03 Jan 2021 14:37</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">3.6</span></button></li>
-<li><button type="button" class="row" data-id="2020-04-14-1338-6.5991-3.9726"><span class="t num">14 Apr 2020 14:38</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">3.0</span></button></li>
-<li><button type="button" class="row" data-id="2020-04-09-1331-6.5954-3.9751"><span class="t num">09 Apr 2020 14:31</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">7.0</span></button></li>
-<li><button type="button" class="row" data-id="2020-04-09-1331-6.5960-3.9796"><span class="t num">09 Apr 2020 14:31</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">5.8</span></button></li>
-<li><button type="button" class="row" data-id="2020-04-09-1331-6.5991-3.9794"><span class="t num">09 Apr 2020 14:31</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">5.6</span></button></li>
-<li><button type="button" class="row" data-id="2020-03-21-1337-6.6123-3.9824"><span class="t num">21 Mar 2020 14:37</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">5.2</span></button></li>
-<li><button type="button" class="row" data-id="2020-02-23-1254-6.6021-3.9762"><span class="t num">23 Feb 2020 13:54</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">10.5</span></button></li>
-<li><button type="button" class="row" data-id="2020-02-04-1350-6.5996-3.9705"><span class="t num">04 Feb 2020 14:50</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">19.9</span></button></li>
-<li><button type="button" class="row" data-id="2020-02-04-1350-6.6009-3.9693"><span class="t num">04 Feb 2020 14:50</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">10.5</span></button></li>
-<li><button type="button" class="row" data-id="2020-02-04-1350-6.6015-3.9741"><span class="t num">04 Feb 2020 14:50</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">10.5</span></button></li>
-<li><button type="button" class="row" data-id="2020-01-25-1337-6.6082-3.9688"><span class="t num">25 Jan 2020 14:37</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">1.3</span></button></li>
-<li><button type="button" class="row" data-id="2020-01-25-1337-6.6087-3.9682"><span class="t num">25 Jan 2020 14:37</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">1.4</span></button></li>
-<li><button type="button" class="row" data-id="2019-04-26-1324-6.5979-3.9781"><span class="t num">26 Apr 2019 14:24</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">2.4</span></button></li>
-<li><button type="button" class="row" data-id="2019-03-11-1338-6.5995-3.9740"><span class="t num">11 Mar 2019 14:38</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">4.8</span></button></li>
-<li><button type="button" class="row" data-id="2018-04-29-1221-6.6065-3.9762"><span class="t num">29 Apr 2018 13:21</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">3.8</span></button></li>
-<li><button type="button" class="row" data-id="2018-04-29-1221-6.6099-3.9723"><span class="t num">29 Apr 2018 13:21</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">3.7</span></button></li>
-<li><button type="button" class="row" data-id="2018-04-18-1318-6.5987-3.3766"><span class="t num">18 Apr 2018 14:18</span><span class="s">Olusosun</span><span class="b b-day">Day</span><span class="f num">2.2</span></button></li>
-<li><button type="button" class="row" data-id="2018-04-18-124-6.5926-3.3768"><span class="t num">18 Apr 2018 02:24</span><span class="s">Olusosun</span><span class="b b-night">Night</span><span class="f num">1.2</span></button></li>
-<li><button type="button" class="row" data-id="2018-04-18-124-6.5961-3.3773"><span class="t num">18 Apr 2018 02:24</span><span class="s">Olusosun</span><span class="b b-night">Night</span><span class="f num">1.2</span></button></li>
-<li><button type="button" class="row" data-id="2018-04-18-124-6.5967-3.3735"><span class="t num">18 Apr 2018 02:24</span><span class="s">Olusosun</span><span class="b b-night">Night</span><span class="f num">1.2</span></button></li>
-<li><button type="button" class="row" data-id="2018-04-18-124-6.6002-3.3741"><span class="t num">18 Apr 2018 02:24</span><span class="s">Olusosun</span><span class="b b-night">Night</span><span class="f num">2.2</span></button></li>
-<li><button type="button" class="row" data-id="2018-03-20-118-6.5926-3.3767"><span class="t num">20 Mar 2018 02:18</span><span class="s">Olusosun</span><span class="b b-night">Night</span><span class="f num">1.7</span></button></li>
-<li><button type="button" class="row" data-id="2018-03-19-1240-6.6116-3.9726"><span class="t num">19 Mar 2018 13:40</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">3.3</span></button></li>
-<li><button type="button" class="row" data-id="2018-03-19-136-6.5919-3.3769"><span class="t num">19 Mar 2018 02:36</span><span class="s">Olusosun</span><span class="b b-night">Night</span><span class="f num">1.8</span></button></li>
-<li><button type="button" class="row" data-id="2018-03-15-111-6.5939-3.3773"><span class="t num">15 Mar 2018 02:11</span><span class="s">Olusosun</span><span class="b b-night">Night</span><span class="f num">2.1</span></button></li>
-<li><button type="button" class="row" data-id="2018-03-15-111-6.5973-3.3779"><span class="t num">15 Mar 2018 02:11</span><span class="s">Olusosun</span><span class="b b-night">Night</span><span class="f num">2.1</span></button></li>
-<li><button type="button" class="row" data-id="2018-03-07-1305-6.5965-3.3763"><span class="t num">07 Mar 2018 14:05</span><span class="s">Olusosun</span><span class="b b-day">Day</span><span class="f num">10.2</span></button></li>
-<li><button type="button" class="row" data-id="2017-12-25-112-6.5943-3.3740"><span class="t num">25 Dec 2017 02:12</span><span class="s">Olusosun</span><span class="b b-night">Night</span><span class="f num">1.1</span></button></li>
-<li><button type="button" class="row" data-id="2017-03-14-1318-6.6027-3.9768"><span class="t num">14 Mar 2017 14:18</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">2.1</span></button></li>
-<li><button type="button" class="row" data-id="2017-02-23-130-6.5905-3.3777"><span class="t num">23 Feb 2017 02:30</span><span class="s">Olusosun</span><span class="b b-night">Night</span><span class="f num">6.0</span></button></li>
-<li><button type="button" class="row" data-id="2017-02-23-130-6.5913-3.3731"><span class="t num">23 Feb 2017 02:30</span><span class="s">Olusosun</span><span class="b b-night">Night</span><span class="f num">10.2</span></button></li>
-<li><button type="button" class="row" data-id="2017-02-23-130-6.5943-3.3783"><span class="t num">23 Feb 2017 02:30</span><span class="s">Olusosun</span><span class="b b-night">Night</span><span class="f num">6.9</span></button></li>
-<li><button type="button" class="row" data-id="2017-02-23-130-6.5951-3.3737"><span class="t num">23 Feb 2017 02:30</span><span class="s">Olusosun</span><span class="b b-night">Night</span><span class="f num">14.4</span></button></li>
-<li><button type="button" class="row" data-id="2017-02-22-149-6.5917-3.3764"><span class="t num">22 Feb 2017 02:49</span><span class="s">Olusosun</span><span class="b b-night">Night</span><span class="f num">0.5</span></button></li>
-<li><button type="button" class="row" data-id="2017-02-22-149-6.5922-3.3733"><span class="t num">22 Feb 2017 02:49</span><span class="s">Olusosun</span><span class="b b-night">Night</span><span class="f num">0.7</span></button></li>
-<li><button type="button" class="row" data-id="2017-02-22-149-6.5960-3.3770"><span class="t num">22 Feb 2017 02:49</span><span class="s">Olusosun</span><span class="b b-night">Night</span><span class="f num">3.6</span></button></li>
-<li><button type="button" class="row" data-id="2017-02-22-149-6.5965-3.3739"><span class="t num">22 Feb 2017 02:49</span><span class="s">Olusosun</span><span class="b b-night">Night</span><span class="f num">5.2</span></button></li>
-<li><button type="button" class="row" data-id="2017-02-22-149-6.5969-3.3773"><span class="t num">22 Feb 2017 02:49</span><span class="s">Olusosun</span><span class="b b-night">Night</span><span class="f num">2.5</span></button></li>
-<li><button type="button" class="row" data-id="2017-02-22-149-6.5974-3.3742"><span class="t num">22 Feb 2017 02:49</span><span class="s">Olusosun</span><span class="b b-night">Night</span><span class="f num">2.4</span></button></li>
-<li><button type="button" class="row" data-id="2017-02-22-149-6.5980-3.3711"><span class="t num">22 Feb 2017 02:49</span><span class="s">Olusosun</span><span class="b b-night">Night</span><span class="f num">2.4</span></button></li>
-<li><button type="button" class="row" data-id="2017-02-20-1331-6.5977-3.3736"><span class="t num">20 Feb 2017 14:31</span><span class="s">Olusosun</span><span class="b b-day">Day</span><span class="f num">5.8</span></button></li>
-<li><button type="button" class="row" data-id="2016-04-14-1242-6.6143-3.9745"><span class="t num">14 Apr 2016 13:42</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">3.3</span></button></li>
-<li><button type="button" class="row" data-id="2016-04-14-1242-6.6150-3.9786"><span class="t num">14 Apr 2016 13:42</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">7.0</span></button></li>
-<li><button type="button" class="row" data-id="2016-04-02-1307-6.6086-3.9763"><span class="t num">02 Apr 2016 14:07</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">26.1</span></button></li>
-<li><button type="button" class="row" data-id="2016-03-04-1351-6.6041-3.9658"><span class="t num">04 Mar 2016 14:51</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">3.3</span></button></li>
-<li><button type="button" class="row" data-id="2016-01-17-1333-6.6037-3.9787"><span class="t num">17 Jan 2016 14:33</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">15.9</span></button></li>
-<li><button type="button" class="row" data-id="2015-02-16-1318-6.6036-3.9764"><span class="t num">16 Feb 2015 14:18</span><span class="s">Epe</span><span class="b b-day">Day</span><span class="f num">5.6</span></button></li>
-<li><button type="button" class="row" data-id="2015-01-12-131-6.5602-3.2533"><span class="t num">12 Jan 2015 02:31</span><span class="s">Solous II &amp; III</span><span class="b b-night">Night</span><span class="f num">0.8</span></button></li>
-<li><button type="button" class="row" data-id="2015-01-12-131-6.5637-3.2539"><span class="t num">12 Jan 2015 02:31</span><span class="s">Solous II &amp; III</span><span class="b b-night">Night</span><span class="f num">2.0</span></button></li>
-<li><button type="button" class="row" data-id="2015-01-11-1254-6.5601-3.2515"><span class="t num">11 Jan 2015 13:54</span><span class="s">Solous II &amp; III</span><span class="b b-day">Day</span><span class="f num">5.3</span></button></li>
-<li><button type="button" class="row" data-id="2015-01-11-1254-6.5607-3.2551"><span class="t num">11 Jan 2015 13:54</span><span class="s">Solous II &amp; III</span><span class="b b-day">Day</span><span class="f num">7.7</span></button></li>
-<li><button type="button" class="row" data-id="2015-01-11-1254-6.5641-3.2509"><span class="t num">11 Jan 2015 13:54</span><span class="s">Solous II &amp; III</span><span class="b b-day">Day</span><span class="f num">5.3</span></button></li>
-<li><button type="button" class="row" data-id="2015-01-11-1254-6.5647-3.2545"><span class="t num">11 Jan 2015 13:54</span><span class="s">Solous II &amp; III</span><span class="b b-day">Day</span><span class="f num">7.7</span></button></li>
-   </ol>
+  <section class="pane" id="p-over" role="tabpanel" aria-labelledby="t-over">
+   <h2 class="hl">No fire detected on a monitored Lagos dumpsite since 15 Apr 2026</h2>
+   <p class="lede">The latest detection was at Epe, 246 days ago, during a day pass. The last night-time detection, the stronger sign of burning waste, was at Olusosun on 20 Dec 2025. Satellites cannot see fires under cloud or burning underground, so a quiet spell is not proof of no fire.</p>
+   <h3 class="kick">Site by site</h3>
+   <ul class="sites">
+<li><button type="button" class="site" data-site="olusosun"><span class="sh"><span class="nm">Olusosun</span><span class="st st-on"><i></i>Active, as of 12 Dec 2026</span></span><span class="ln">Last fire: <span class="num">20 Dec 2025</span> · <span class="num">362</span> days ago</span><span class="ln">21 of 25 detections at night. Strong sign of waste burning.</span><span class="ln meta2"><span class="num">11</span> fire days since 2015</span></button></li>
+<li><button type="button" class="site" data-site="solous"><span class="sh"><span class="nm">Solous II &amp; III</span><span class="st st-on"><i></i>Active, as of 29 Nov 2025</span></span><span class="ln">Last fire: <span class="num">23 Dec 2023</span> · <span class="num">1090</span> days ago</span><span class="ln">3 of 7 detections at night. Mixed day and night activity.</span><span class="ln meta2"><span class="num">3</span> fire days since 2015 · Approx. boundary</span></button></li>
+<li><button type="button" class="site" data-site="epe"><span class="sh"><span class="nm">Epe</span><span class="st st-unv"><i></i>Not verified</span></span><span class="ln">Last fire: <span class="num">15 Apr 2026</span> · <span class="num">246</span> days ago</span><span class="ln">0 of 48 detections at night. All daytime, so some may be bush or farm burning nearby.</span><span class="ln meta2"><span class="num">37</span> fire days since 2015 · Approx. boundary</span></button></li>
+   </ul>
+   <p class="quiet">Planned, not yet monitored: Badagry, Owuelepe (Ikorodu).</p>
   </section>
 
-  <section id="p-sites" role="tabpanel" aria-labelledby="t-sites" class="panel">
-   <p class="meta">Select a site for details. Fire days on record from 1 Jan 2015.</p>
-   <ul class="sites" id="sitelist">
-<li><button type="button" class="srow" data-site="olusosun"><span class="sn">Olusosun<small>Ojota · last 20 Dec 2025</small></span><span class="badge b-ok">Active</span><span class="num r">11<small> d</small></span></button></li>
-<li><button type="button" class="srow" data-site="solous"><span class="sn">Solous II &amp; III<small>Igando · last 23 Dec 2023</small></span><span class="badge b-ok">Active</span><span class="num r">3<small> d</small></span></button></li>
-<li><button type="button" class="srow" data-site="epe"><span class="sn">Epe<small>Epe · last 15 Apr 2026</small></span><span class="badge b-unv">Not verified</span><span class="num r">37<small> d</small></span></button></li>
-<li><button type="button" class="srow" data-site="badagry"><span class="sn">Badagry<small>Badagry</small></span><span class="badge b-plan">Planned</span><span class="num r">—</span></button></li>
-<li><button type="button" class="srow" data-site="owuelepe"><span class="sn">Owuelepe<small>Ikorodu</small></span><span class="badge b-plan">Planned</span><span class="num r">—</span></button></li>
-   </ul>
-   <table class="register">
-    <caption>Site register</caption>
-    <thead><tr><th scope="col">Site</th><th scope="col">Area</th><th scope="col">Status</th><th scope="col">Centre</th><th scope="col" class="r">Fire days</th><th scope="col" class="r">Night/all</th></tr></thead>
+  <section class="pane" id="p-log" role="tabpanel" aria-labelledby="t-log">
+   <div class="seg" role="group" aria-label="How much of the log to show">
+    <button type="button" data-range="recent" aria-pressed="true">Recent</button><button type="button" data-range="1y" aria-pressed="false">1Y (4)</button><button type="button" data-range="all" aria-pressed="false">All (80)</button>
+   </div>
+   <table class="log" id="log">
+    <caption class="sr">Satellite detections on monitored sites, newest first. Times in West Africa Time.</caption>
+    <thead><tr><th scope="col">Date (WAT)</th><th scope="col">Site</th><th scope="col">Pass</th><th scope="col" class="r">FRP, MW</th></tr></thead>
     <tbody>
-<tr><th scope="row">Olusosun</th><td>Ojota</td><td>Active (as of 12 Dec 2026)</td><td class="num">6.5946, 3.3775</td><td class="num r">11</td><td class="num r">21/25</td></tr>
-<tr><th scope="row">Solous II &amp; III</th><td>Igando</td><td>Active (as of 29 Nov 2025)</td><td class="num">6.5642, 3.2528</td><td class="num r">3</td><td class="num r">3/7</td></tr>
-<tr><th scope="row">Epe</th><td>Epe</td><td>Not verified</td><td class="num">6.6040, 3.9771</td><td class="num r">37</td><td class="num r">0/48</td></tr>
-<tr><th scope="row">Badagry</th><td>Badagry</td><td>Not verified</td><td class="num">—</td><td class="num r">—</td><td class="num r">0/0</td></tr>
-<tr><th scope="row">Owuelepe</th><td>Ikorodu</td><td>Not verified</td><td class="num">—</td><td class="num r">—</td><td class="num r">0/0</td></tr>
+<tr class="y1" data-id="2026-04-15-1315-6.6131-3.9779" tabindex="0"><td class="num">15 Apr 2026<small>14:15</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">1.6</td></tr>
+<tr class="y1" data-id="2026-02-05-1308-6.6073-3.9783" tabindex="0"><td class="num">05 Feb 2026<small>14:08</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">1.6</td></tr>
+<tr class="y1" data-id="2026-01-24-1312-6.6011-3.9796" tabindex="0"><td class="num">24 Jan 2026<small>14:12</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">6.7</td></tr>
+<tr class="y1" data-id="2025-12-20-123-6.5912-3.3819" tabindex="0"><td class="num">20 Dec 2025<small>02:23</small></td><td>Olusosun</td><td><b class="night">NIGHT</b></td><td class="num r">0.8</td></tr>
+<tr class="" data-id="2025-01-30-1338-6.6071-3.9698" tabindex="0"><td class="num">30 Jan 2025<small>14:38</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">3.3</td></tr>
+<tr class="" data-id="2024-04-02-1319-6.6013-3.9821" tabindex="0"><td class="num">02 Apr 2024<small>14:19</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">8.5</td></tr>
+<tr class="" data-id="2024-03-17-1319-6.6037-3.9776" tabindex="0"><td class="num">17 Mar 2024<small>14:19</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">4.1</td></tr>
+<tr class="" data-id="2024-02-19-1325-6.6045-3.9775" tabindex="0"><td class="num">19 Feb 2024<small>14:25</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">2.4</td></tr>
+<tr class="older" data-id="2024-02-04-1306-6.6028-3.9813" tabindex="0"><td class="num">04 Feb 2024<small>14:06</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">16.6</td></tr>
+<tr class="older" data-id="2024-01-16-1312-6.5960-3.9721" tabindex="0"><td class="num">16 Jan 2024<small>14:12</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">2.0</td></tr>
+<tr class="older" data-id="2024-01-10-1325-6.5961-3.9712" tabindex="0"><td class="num">10 Jan 2024<small>14:25</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">7.9</td></tr>
+<tr class="older" data-id="2023-12-23-118-6.5643-3.2549" tabindex="0"><td class="num">23 Dec 2023<small>02:18</small></td><td>Solous II &amp; III</td><td><b class="night">NIGHT</b></td><td class="num r">2.6</td></tr>
+<tr class="older" data-id="2023-02-25-1306-6.6015-3.9730" tabindex="0"><td class="num">25 Feb 2023<small>14:06</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">11.1</td></tr>
+<tr class="older" data-id="2023-02-14-1312-6.6116-3.9689" tabindex="0"><td class="num">14 Feb 2023<small>14:12</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">5.2</td></tr>
+<tr class="older" data-id="2023-01-01-1337-6.6093-3.9761" tabindex="0"><td class="num">01 Jan 2023<small>14:37</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">2.7</td></tr>
+<tr class="older" data-id="2022-02-19-1312-6.6024-3.9673" tabindex="0"><td class="num">19 Feb 2022<small>14:12</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">2.1</td></tr>
+<tr class="older" data-id="2021-07-05-1306-6.6008-3.3741" tabindex="0"><td class="num">05 Jul 2021<small>14:06</small></td><td>Olusosun</td><td><span class="day">Day</span></td><td class="num r">3.1</td></tr>
+<tr class="older" data-id="2021-05-01-1235-6.6084-3.9677" tabindex="0"><td class="num">01 May 2021<small>13:35</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">3.3</td></tr>
+<tr class="older" data-id="2021-04-15-1324-6.6003-3.9853" tabindex="0"><td class="num">15 Apr 2021<small>14:24</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">2.5</td></tr>
+<tr class="older" data-id="2021-04-15-1234-6.5977-3.9847" tabindex="0"><td class="num">15 Apr 2021<small>13:34</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">5.9</td></tr>
+<tr class="older" data-id="2021-03-09-1318-6.6090-3.9761" tabindex="0"><td class="num">09 Mar 2021<small>14:18</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">11.5</td></tr>
+<tr class="older" data-id="2021-03-08-1337-6.5973-3.9752" tabindex="0"><td class="num">08 Mar 2021<small>14:37</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">6.6</td></tr>
+<tr class="older" data-id="2021-03-08-1337-6.5977-3.9781" tabindex="0"><td class="num">08 Mar 2021<small>14:37</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">7.3</td></tr>
+<tr class="older" data-id="2021-03-08-1247-6.5943-3.9765" tabindex="0"><td class="num">08 Mar 2021<small>13:47</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">1.9</td></tr>
+<tr class="older" data-id="2021-03-08-1247-6.5956-3.9785" tabindex="0"><td class="num">08 Mar 2021<small>13:47</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">2.3</td></tr>
+<tr class="older" data-id="2021-03-06-1325-6.6048-3.9664" tabindex="0"><td class="num">06 Mar 2021<small>14:25</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">1.8</td></tr>
+<tr class="older" data-id="2021-02-18-1325-6.5991-3.9784" tabindex="0"><td class="num">18 Feb 2021<small>14:25</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">2.9</td></tr>
+<tr class="older" data-id="2021-01-03-1337-6.6025-3.9785" tabindex="0"><td class="num">03 Jan 2021<small>14:37</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">3.6</td></tr>
+<tr class="older" data-id="2020-04-14-1338-6.5991-3.9726" tabindex="0"><td class="num">14 Apr 2020<small>14:38</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">3.0</td></tr>
+<tr class="older" data-id="2020-04-09-1331-6.5954-3.9751" tabindex="0"><td class="num">09 Apr 2020<small>14:31</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">7.0</td></tr>
+<tr class="older" data-id="2020-04-09-1331-6.5960-3.9796" tabindex="0"><td class="num">09 Apr 2020<small>14:31</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">5.8</td></tr>
+<tr class="older" data-id="2020-04-09-1331-6.5991-3.9794" tabindex="0"><td class="num">09 Apr 2020<small>14:31</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">5.6</td></tr>
+<tr class="older" data-id="2020-03-21-1337-6.6123-3.9824" tabindex="0"><td class="num">21 Mar 2020<small>14:37</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">5.2</td></tr>
+<tr class="older" data-id="2020-02-23-1254-6.6021-3.9762" tabindex="0"><td class="num">23 Feb 2020<small>13:54</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">10.5</td></tr>
+<tr class="older" data-id="2020-02-04-1350-6.5996-3.9705" tabindex="0"><td class="num">04 Feb 2020<small>14:50</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">19.9</td></tr>
+<tr class="older" data-id="2020-02-04-1350-6.6009-3.9693" tabindex="0"><td class="num">04 Feb 2020<small>14:50</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">10.5</td></tr>
+<tr class="older" data-id="2020-02-04-1350-6.6015-3.9741" tabindex="0"><td class="num">04 Feb 2020<small>14:50</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">10.5</td></tr>
+<tr class="older" data-id="2020-01-25-1337-6.6082-3.9688" tabindex="0"><td class="num">25 Jan 2020<small>14:37</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">1.3</td></tr>
+<tr class="older" data-id="2020-01-25-1337-6.6087-3.9682" tabindex="0"><td class="num">25 Jan 2020<small>14:37</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">1.4</td></tr>
+<tr class="older" data-id="2019-04-26-1324-6.5979-3.9781" tabindex="0"><td class="num">26 Apr 2019<small>14:24</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">2.4</td></tr>
+<tr class="older" data-id="2019-03-11-1338-6.5995-3.9740" tabindex="0"><td class="num">11 Mar 2019<small>14:38</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">4.8</td></tr>
+<tr class="older" data-id="2018-04-29-1221-6.6065-3.9762" tabindex="0"><td class="num">29 Apr 2018<small>13:21</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">3.8</td></tr>
+<tr class="older" data-id="2018-04-29-1221-6.6099-3.9723" tabindex="0"><td class="num">29 Apr 2018<small>13:21</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">3.7</td></tr>
+<tr class="older" data-id="2018-04-18-1318-6.5987-3.3766" tabindex="0"><td class="num">18 Apr 2018<small>14:18</small></td><td>Olusosun</td><td><span class="day">Day</span></td><td class="num r">2.2</td></tr>
+<tr class="older" data-id="2018-04-18-124-6.5926-3.3768" tabindex="0"><td class="num">18 Apr 2018<small>02:24</small></td><td>Olusosun</td><td><b class="night">NIGHT</b></td><td class="num r">1.2</td></tr>
+<tr class="older" data-id="2018-04-18-124-6.5961-3.3773" tabindex="0"><td class="num">18 Apr 2018<small>02:24</small></td><td>Olusosun</td><td><b class="night">NIGHT</b></td><td class="num r">1.2</td></tr>
+<tr class="older" data-id="2018-04-18-124-6.5967-3.3735" tabindex="0"><td class="num">18 Apr 2018<small>02:24</small></td><td>Olusosun</td><td><b class="night">NIGHT</b></td><td class="num r">1.2</td></tr>
+<tr class="older" data-id="2018-04-18-124-6.6002-3.3741" tabindex="0"><td class="num">18 Apr 2018<small>02:24</small></td><td>Olusosun</td><td><b class="night">NIGHT</b></td><td class="num r">2.2</td></tr>
+<tr class="older" data-id="2018-03-20-118-6.5926-3.3767" tabindex="0"><td class="num">20 Mar 2018<small>02:18</small></td><td>Olusosun</td><td><b class="night">NIGHT</b></td><td class="num r">1.7</td></tr>
+<tr class="older" data-id="2018-03-19-1240-6.6116-3.9726" tabindex="0"><td class="num">19 Mar 2018<small>13:40</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">3.3</td></tr>
+<tr class="older" data-id="2018-03-19-136-6.5919-3.3769" tabindex="0"><td class="num">19 Mar 2018<small>02:36</small></td><td>Olusosun</td><td><b class="night">NIGHT</b></td><td class="num r">1.8</td></tr>
+<tr class="older" data-id="2018-03-15-111-6.5939-3.3773" tabindex="0"><td class="num">15 Mar 2018<small>02:11</small></td><td>Olusosun</td><td><b class="night">NIGHT</b></td><td class="num r">2.1</td></tr>
+<tr class="older" data-id="2018-03-15-111-6.5973-3.3779" tabindex="0"><td class="num">15 Mar 2018<small>02:11</small></td><td>Olusosun</td><td><b class="night">NIGHT</b></td><td class="num r">2.1</td></tr>
+<tr class="older" data-id="2018-03-07-1305-6.5965-3.3763" tabindex="0"><td class="num">07 Mar 2018<small>14:05</small></td><td>Olusosun</td><td><span class="day">Day</span></td><td class="num r">10.2</td></tr>
+<tr class="older" data-id="2017-12-25-112-6.5943-3.3740" tabindex="0"><td class="num">25 Dec 2017<small>02:12</small></td><td>Olusosun</td><td><b class="night">NIGHT</b></td><td class="num r">1.1</td></tr>
+<tr class="older" data-id="2017-03-14-1318-6.6027-3.9768" tabindex="0"><td class="num">14 Mar 2017<small>14:18</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">2.1</td></tr>
+<tr class="older" data-id="2017-02-23-130-6.5905-3.3777" tabindex="0"><td class="num">23 Feb 2017<small>02:30</small></td><td>Olusosun</td><td><b class="night">NIGHT</b></td><td class="num r">6.0</td></tr>
+<tr class="older" data-id="2017-02-23-130-6.5913-3.3731" tabindex="0"><td class="num">23 Feb 2017<small>02:30</small></td><td>Olusosun</td><td><b class="night">NIGHT</b></td><td class="num r">10.2</td></tr>
+<tr class="older" data-id="2017-02-23-130-6.5943-3.3783" tabindex="0"><td class="num">23 Feb 2017<small>02:30</small></td><td>Olusosun</td><td><b class="night">NIGHT</b></td><td class="num r">6.9</td></tr>
+<tr class="older" data-id="2017-02-23-130-6.5951-3.3737" tabindex="0"><td class="num">23 Feb 2017<small>02:30</small></td><td>Olusosun</td><td><b class="night">NIGHT</b></td><td class="num r">14.4</td></tr>
+<tr class="older" data-id="2017-02-22-149-6.5917-3.3764" tabindex="0"><td class="num">22 Feb 2017<small>02:49</small></td><td>Olusosun</td><td><b class="night">NIGHT</b></td><td class="num r">0.5</td></tr>
+<tr class="older" data-id="2017-02-22-149-6.5922-3.3733" tabindex="0"><td class="num">22 Feb 2017<small>02:49</small></td><td>Olusosun</td><td><b class="night">NIGHT</b></td><td class="num r">0.7</td></tr>
+<tr class="older" data-id="2017-02-22-149-6.5960-3.3770" tabindex="0"><td class="num">22 Feb 2017<small>02:49</small></td><td>Olusosun</td><td><b class="night">NIGHT</b></td><td class="num r">3.6</td></tr>
+<tr class="older" data-id="2017-02-22-149-6.5965-3.3739" tabindex="0"><td class="num">22 Feb 2017<small>02:49</small></td><td>Olusosun</td><td><b class="night">NIGHT</b></td><td class="num r">5.2</td></tr>
+<tr class="older" data-id="2017-02-22-149-6.5969-3.3773" tabindex="0"><td class="num">22 Feb 2017<small>02:49</small></td><td>Olusosun</td><td><b class="night">NIGHT</b></td><td class="num r">2.5</td></tr>
+<tr class="older" data-id="2017-02-22-149-6.5974-3.3742" tabindex="0"><td class="num">22 Feb 2017<small>02:49</small></td><td>Olusosun</td><td><b class="night">NIGHT</b></td><td class="num r">2.4</td></tr>
+<tr class="older" data-id="2017-02-22-149-6.5980-3.3711" tabindex="0"><td class="num">22 Feb 2017<small>02:49</small></td><td>Olusosun</td><td><b class="night">NIGHT</b></td><td class="num r">2.4</td></tr>
+<tr class="older" data-id="2017-02-20-1331-6.5977-3.3736" tabindex="0"><td class="num">20 Feb 2017<small>14:31</small></td><td>Olusosun</td><td><span class="day">Day</span></td><td class="num r">5.8</td></tr>
+<tr class="older" data-id="2016-04-14-1242-6.6143-3.9745" tabindex="0"><td class="num">14 Apr 2016<small>13:42</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">3.3</td></tr>
+<tr class="older" data-id="2016-04-14-1242-6.6150-3.9786" tabindex="0"><td class="num">14 Apr 2016<small>13:42</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">7.0</td></tr>
+<tr class="older" data-id="2016-04-02-1307-6.6086-3.9763" tabindex="0"><td class="num">02 Apr 2016<small>14:07</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">26.1</td></tr>
+<tr class="older" data-id="2016-03-04-1351-6.6041-3.9658" tabindex="0"><td class="num">04 Mar 2016<small>14:51</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">3.3</td></tr>
+<tr class="older" data-id="2016-01-17-1333-6.6037-3.9787" tabindex="0"><td class="num">17 Jan 2016<small>14:33</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">15.9</td></tr>
+<tr class="older" data-id="2015-02-16-1318-6.6036-3.9764" tabindex="0"><td class="num">16 Feb 2015<small>14:18</small></td><td>Epe</td><td><span class="day">Day</span></td><td class="num r">5.6</td></tr>
+<tr class="older" data-id="2015-01-12-131-6.5602-3.2533" tabindex="0"><td class="num">12 Jan 2015<small>02:31</small></td><td>Solous II &amp; III</td><td><b class="night">NIGHT</b></td><td class="num r">0.8</td></tr>
+<tr class="older" data-id="2015-01-12-131-6.5637-3.2539" tabindex="0"><td class="num">12 Jan 2015<small>02:31</small></td><td>Solous II &amp; III</td><td><b class="night">NIGHT</b></td><td class="num r">2.0</td></tr>
+<tr class="older" data-id="2015-01-11-1254-6.5601-3.2515" tabindex="0"><td class="num">11 Jan 2015<small>13:54</small></td><td>Solous II &amp; III</td><td><span class="day">Day</span></td><td class="num r">5.3</td></tr>
+<tr class="older" data-id="2015-01-11-1254-6.5607-3.2551" tabindex="0"><td class="num">11 Jan 2015<small>13:54</small></td><td>Solous II &amp; III</td><td><span class="day">Day</span></td><td class="num r">7.7</td></tr>
+<tr class="older" data-id="2015-01-11-1254-6.5641-3.2509" tabindex="0"><td class="num">11 Jan 2015<small>13:54</small></td><td>Solous II &amp; III</td><td><span class="day">Day</span></td><td class="num r">5.3</td></tr>
+<tr class="older" data-id="2015-01-11-1254-6.5647-3.2545" tabindex="0"><td class="num">11 Jan 2015<small>13:54</small></td><td>Solous II &amp; III</td><td><span class="day">Day</span></td><td class="num r">7.7</td></tr>
     </tbody>
    </table>
+   <p class="quiet" id="logempty" hidden>No detections match the map filters.</p>
+   <p class="quiet">Select a row to find it on the map. Full archive as a spreadsheet: <a href="fires.csv" download>fires.csv</a>.</p>
   </section>
 
-  <section id="p-method" role="tabpanel" aria-labelledby="t-method" class="panel method">
-   <h2>Methodology &amp; caveats</h2>
-   <dl>
-    <dt>Source</dt><dd>VIIRS thermal detections from Suomi NPP, NOAA-20 and NOAA-21, via NASA FIRMS. Pixel size about 375 m. Live feeds for all three are checked every three hours. The archive from 1 Jan 2015 covers Suomi NPP and NOAA-20. 21 five-day archive windows failed to download, so a few days are missing.</dd>
-    <dt>Matching</dt><dd>A detection counts when its centre falls inside a site polygon or the 450 m buffer around it. Low-confidence detections are dropped. Buffer-zone detections may be off-site burns.</dd>
-    <dt>Day / night</dt><dd>Passes are about 02:00 and 14:00 WAT. Night detections are stronger evidence of burning waste. Dry-season afternoon detections can be bush or farm fires.</dd>
-    <dt>Boundaries</dt><dd>Olusosun uses the LAWMA landfill outline in OpenStreetMap. Solous uses an unnamed OpenStreetMap landfill outline, not confirmed as Solous. Epe has no outline in OpenStreetMap, so it uses an approximate circle and its detections are unconfirmed.</dd>
-    <dt>Misses</dt><dd>Underground smouldering, fires under cloud or haze, and fires between passes. Counts are a minimum.</dd>
-    <dt>False alarms</dt><dd>Industrial flares, incinerators and hot roofs near a site.</dd>
-    <dt>Status</dt><dd>Shown only with a source and date. Others read “Not verified”.</dd>
-   </dl>
-   <p class="credits">Data: NASA FIRMS (VIIRS). Map: © OpenStreetMap contributors, © CARTO. Approach credit: Bakoteh Fire Watch (The Gambia). Fonts: Newsreader, IBM Plex (SIL OFL). Code: <a href="https://github.com/edwagge/lagos-dumpsite-fire-tracker">GitHub</a>.</p>
+  <section class="pane" id="p-how" role="tabpanel" aria-labelledby="t-how">
+   <ul class="takeaways">
+    <li><b>What the satellites see.</b> NASA's VIIRS sensors spot unusual heat in squares about 375 m wide, a few times a day. Each red dot is one of those squares over a dumpsite.</li>
+    <li><b>Why night matters.</b> Farms and bush are rarely burned at 2 a.m. Heat seen at night on a dumpsite is a strong sign that waste is burning.</li>
+    <li><b>What it misses.</b> Fires burning underground, fires under cloud, and fires that start and stop between passes. The counts are a minimum.</li>
+    <li><b>Gaps and rough edges.</b> Olusosun's outline comes from LAWMA's map entry. Solous and Epe use approximate outlines. 21 five-day blocks of the 2015 to 2026 archive failed to download.</li>
+   </ul>
+   <details class="more-how">
+    <summary>More on how this works</summary>
+    <dl>
+     <dt>Source</dt><dd>VIIRS active-fire detections from Suomi NPP, NOAA-20 and NOAA-21, via NASA FIRMS. Live feeds for all three are checked every three hours. The archive from 1 Jan 2015 covers Suomi NPP and NOAA-20.</dd>
+     <dt>Matching</dt><dd>A detection counts when its centre falls inside a site outline or the 450 m buffer around it. The buffer allows for pixel position error. Buffer-zone detections may be off-site burns. Low-confidence detections are dropped.</dd>
+     <dt>Day and night</dt><dd>Passes are around 02:00 and 13:00 to 15:00 WAT. "Night" means 18:00 to 06:00 WAT.</dd>
+     <dt>Fire day</dt><dd>A calendar day (WAT) with at least one detection. Several satellites seeing the same fire count once.</dd>
+     <dt>Boundaries</dt><dd>Olusosun: OpenStreetMap landfill outline "Olushosun Landfill" (LAWMA). Solous II &amp; III: an unnamed OpenStreetMap landfill outline at Igando, not confirmed as Solous; II and III are not separated. Epe: no outline exists in OpenStreetMap, so an approximate circle is used and its detections are unconfirmed.</dd>
+     <dt>False alarms</dt><dd>Industrial flares, incinerators and hot metal roofs close to a site.</dd>
+     <dt>Site status</dt><dd>Shown only with a dated source. Olusosun: still receiving waste on 12 Dec 2026 (<a href="https://nairametrics.com/2026/12/13/lawma-rehabilitates-olusosun-tipping-platform-to-reduce-waste-truck-turnaround-time/">Nairametrics</a>). Olusosun and Solous 3: decommissioning announced 29 Nov 2025, to begin in about 18 months (<a href="https://allafrica.com/stories/202512010191.html">AllAfrica</a>).</dd>
+     <dt>Data</dt><dd><a href="fires.csv" download>fires.csv</a> (all detections), per-site CSVs, <a href="sites.geojson">sites.geojson</a> (outlines).</dd>
+    </dl>
+    <table class="register">
+     <caption>Site register</caption>
+     <thead><tr><th scope="col">Site</th><th scope="col">Area</th><th scope="col">Status</th><th scope="col">Centre</th><th scope="col">Boundary source</th></tr></thead>
+     <tbody>
+<tr><th scope="row">Olusosun</th><td>Ojota</td><td>Active (as of 12 Dec 2026)</td><td class="num">6.5946, 3.3775</td><td>OpenStreetMap way/591626786 (&quot;Olushosun Landfill&quot;, LAWMA)</td></tr>
+<tr><th scope="row">Solous II &amp; III</th><td>Igando</td><td>Active (as of 29 Nov 2025)</td><td class="num">6.5642, 3.2528</td><td>OpenStreetMap way/705802151, unnamed polygon; identification not confirmed</td></tr>
+<tr><th scope="row">Epe</th><td>Epe</td><td>Not verified</td><td class="num">6.6040, 3.9771</td><td>approximate circle (centred on satellite heat clusters)</td></tr>
+<tr><th scope="row">Badagry</th><td>Badagry</td><td>Not verified</td><td class="num">—</td><td>No boundary yet</td></tr>
+<tr><th scope="row">Owuelepe</th><td>Ikorodu</td><td>Not verified</td><td class="num">—</td><td>No boundary yet</td></tr>
+     </tbody>
+    </table>
+    <p class="credits">Fire data: NASA FIRMS (VIIRS). Map data: © OpenStreetMap contributors; tiles © CARTO. Approach credit: Bakoteh Fire Watch (The Gambia). Fonts: Public Sans, Space Mono (SIL OFL). Code: <a href="https://github.com/edwagge/lagos-dumpsite-fire-tracker">GitHub</a>.</p>
+   </details>
   </section>
-
-  <section id="drawer" class="panel drawer" hidden aria-live="polite"></section>
  </aside>
 </main>
 

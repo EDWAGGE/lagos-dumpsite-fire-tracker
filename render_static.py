@@ -134,42 +134,71 @@ with open(D("fires.csv"), "w", newline="") as fh:
                     f["_zone"], f["sat"], f["_conf"], f["frp"], f"{f['lat']:.5f}", f"{f['lon']:.5f}"])
 
 # ---- pre-rendered HTML pieces ----
-asof = f"{now.day} {MON[now.month - 1].upper()} {now.year}, {now:%H:%M} WAT" if upd else "PENDING"
-lastdet = f"{dstr(last['_day']).upper()} · {last['site'].upper()} · {ago} D AGO" if last else "NONE ON RECORD"
+asof = f"{now.day} {MON[now.month - 1]} {now.year}, {now:%H:%M} WAT" if upd else "pending"
+lastdet = f"{dstr(last['_day'])} · {last['site']} · {ago} days ago" if last else "none on record"
 
 
-def feed_row(f):
+def night_note(s):
+    n, t = s["night"], s["detections"]
+    if not t:
+        return "No detections on record."
+    base = f"{n} of {t} detections at night"
+    if n / t >= 0.6:
+        return base + ". Strong sign of waste burning."
+    if n == 0:
+        return base + ". All daytime, so some may be bush or farm burning nearby."
+    return base + ". Mixed day and night activity."
+
+
+def confirmed(s):
+    return '("' in s["boundary_source"]
+
+
+# headline summary
+if last and ago is not None:
+    if ago <= 30:
+        h = f"Satellites detected heat at {last['site']} {ago} day{'s' if ago != 1 else ''} ago"
+    else:
+        h = f"No fire detected on a monitored Lagos dumpsite since {dstr(last['_day'])}"
+else:
+    h = "No fire detected on a monitored Lagos dumpsite"
+lede = []
+if last:
+    lede.append(f"The latest detection was at {last['site']}, {ago} days ago, during a {last['_pass'].lower()} pass.")
+if last_night:
+    lede.append(f"The last night-time detection, the stronger sign of burning waste, was at {last_night['site']} on {dstr(last_night['_day'])}.")
+lede.append("Satellites cannot see fires under cloud or burning underground, so a quiet spell is not proof of no fire.")
+
+brief = []
+for s in active:
+    st = "Active" if s["status"] == "Active" else s["status"]
+    stcls = "st-on" if s["status"] in ("Active",) else "st-unv"
+    st_line = (f'{st}, as of {s["status_as_of"]}' if s["status_as_of"] else st)
+    days = (today - dt.date.fromisoformat(next(d["date"] for d in det if d["sid"] == s["id"]))).days if s["last"] else None
+    lastline = f'Last fire: <span class="num">{e(s["last"])}</span> · <span class="num">{days}</span> days ago' if s["last"] else "No fire on record"
+    hot = s["fire_days_30d"] > 0
+    brief.append(
+        f'<li><button type="button" class="site{" hot" if hot else ""}" data-site="{s["id"]}">'
+        f'<span class="sh"><span class="nm">{e(s["name"])}</span><span class="st {stcls}"><i></i>{e(st_line)}</span></span>'
+        f'<span class="ln">{lastline}</span>'
+        f'<span class="ln">{e(night_note(s))}</span>'
+        f'<span class="ln meta2"><span class="num">{s["fire_days"]}</span> fire days since {hist_from.year}'
+        f'{"" if confirmed(s) else " · Approx. boundary"}</span></button></li>')
+overview = "\n".join(brief)
+planned_note = ", ".join(f'{s["name"]} ({s["area"]})' if s["area"] and s["area"] != s["name"] else s["name"] for s in sites if s["monitoring"] != "active")
+
+rows = []
+for i, f in enumerate(fires):
     w = f["_wat"]
-    recent = (today - f["_day"]).days < 365
-    return (f'<li><button type="button" class="row" data-id="{e(f["id"])}">'
-            f'<span class="t num">{w.day:02d} {MON[w.month - 1]} {w.year} {w:%H:%M}</span>'
-            f'<span class="s">{e(f["site"])}</span>'
-            f'<span class="b b-{f["_pass"].lower()}">{f["_pass"]}</span>'
-            f'<span class="f num{" hot" if recent else ""}">{f["frp"]:.1f}</span></button></li>')
+    cls = ("" if i < 8 else "older ") + ("y1 " if (today - f["_day"]).days < 365 else "")
+    pas = '<b class="night">NIGHT</b>' if f["_pass"] == "Night" else '<span class="day">Day</span>'
+    rows.append(f'<tr class="{cls.strip()}" data-id="{e(f["id"])}" tabindex="0"><td class="num">{w.day:02d} {MON[w.month - 1]} {w.year}<small>{w:%H:%M}</small></td>'
+                f'<td>{e(f["site"])}</td><td>{pas}</td><td class="num r">{f["frp"]:.1f}</td></tr>')
+logrows = "\n".join(rows) or '<tr><td colspan="4">No detections on record.</td></tr>'
+n12 = len([f for f in fires if (today - f["_day"]).days < 365])
 
-
-feed = "\n".join(feed_row(f) for f in fires[:80]) or '<li class="empty">No detections on record.</li>'
-
-
-def site_row(s):
-    if s["monitoring"] != "active":
-        return (f'<li><button type="button" class="srow" data-site="{s["id"]}"><span class="sn">{e(s["name"])}'
-                f'<small>{e(s["area"])}</small></span><span class="badge b-plan">Planned</span>'
-                f'<span class="num r">—</span></button></li>')
-    badge = "b-ok" if s["status"] != "Not verified" else "b-unv"
-    return (f'<li><button type="button" class="srow" data-site="{s["id"]}"><span class="sn">{e(s["name"])}'
-            f'<small>{e(s["area"])} · last {e(s["last"] or "none")}</small></span>'
-            f'<span class="badge {badge}">{e(s["status"])}</span>'
-            f'<span class="num r">{s["fire_days"]}<small> d</small></span></button></li>')
-
-
-site_list = "\n".join(site_row(s) for s in sites)
-
-headline = (f"Last detection {dstr(last['_day'])} at {last['site']}, {ago} days ago" if last
-            else "No detections on record")
-summary_txt = (f"{headline}. Last night-time detection: {dstr(last_night['_day'])} at {last_night['site']}. "
-               if last_night else headline + ". ") + \
-              "Fire days on record since " + dstr(hist_from) + ": " + \
+headline = h
+summary_txt = h + ". " + " ".join(lede[:2]) + " Fire days on record since " + dstr(hist_from) + ": " + \
               ", ".join(f"{s['name']} {s['fire_days']}" for s in active) + "."
 ld = json.dumps({"@context": "https://schema.org", "@type": "Dataset", "name": "Lagos Dumpsite Fire Tracker",
                  "description": "Satellite (NASA FIRMS VIIRS) heat detections inside monitored Lagos dumpsite boundaries. " + summary_txt,
@@ -179,21 +208,19 @@ ld = json.dumps({"@context": "https://schema.org", "@type": "Dataset", "name": "
                  "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": URL + "fires.csv"},
                                   {"@type": "DataDownload", "encodingFormat": "application/geo+json", "contentUrl": URL + "sites.geojson"}]})
 
-# plain-text register for readers without JavaScript (and AI readers)
 reg = []
 for s in sites:
     c = f"{s['centre'][0]:.4f}, {s['centre'][1]:.4f}" if s["centre"] else "—"
     st = s["status"] + (f" (as of {s['status_as_of']})" if s["status_as_of"] else "")
     reg.append(f'<tr><th scope="row">{e(s["name"])}</th><td>{e(s["area"])}</td><td>{e(st)}</td><td class="num">{c}</td>'
-               f'<td class="num r">{s.get("fire_days", 0) if s["monitoring"] == "active" else "—"}</td>'
-               f'<td class="num r">{s["night"]}/{s["detections"]}</td></tr>')
+               f'<td>{e(s["boundary_source"])}</td></tr>')
 register = "\n".join(reg)
-gap = f" {failed} five-day archive windows failed to download, so a few days are missing." if failed else ""
 
 tpl = open(os.path.join(HERE, "templates", "index.template.html")).read()
-for k, v in {"ASOF": asof, "LASTDET": e(lastdet), "FEED": feed, "SITELIST": site_list, "REGISTER": register,
-             "COUNT": str(len(fires)), "FROM": dstr(hist_from), "GAP": e(gap), "SUMMARY": e(summary_txt),
-             "HEADLINE": e(headline), "JSONLD": ld.replace("</", "<\\/")}.items():
+for k, v in {"ASOF": e(asof), "LASTDET": e(lastdet), "HEADLINE": e(h), "LEDE": " ".join(e(x) for x in lede),
+             "OVERVIEW": overview, "PLANNED": e(planned_note), "LOGROWS": logrows, "N_ALL": str(len(fires)),
+             "N_12": str(n12), "REGISTER": register, "FROM": dstr(hist_from), "FAILED": str(failed),
+             "SUMMARY": e(summary_txt), "JSONLD": ld.replace("</", "<\\/")}.items():
     tpl = tpl.replace("{{" + k + "}}", v)
 open(D("index.html"), "w").write(tpl)
 print("rendered", len(fires), "records")
