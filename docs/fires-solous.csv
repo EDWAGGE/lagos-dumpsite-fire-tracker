@@ -1,0 +1,8 @@
+datetime_wat,datetime_utc,site,pass,zone,satellite,confidence,frp_mw,lat,lon
+2023-12-23 02:18,2023-12-23 01:18,Solous II & III,Night,Buffer zone,NOAA-20,Nominal,2.65,6.56425,3.25490
+2015-01-12 02:31,2015-01-12 01:31,Solous II & III,Night,Buffer zone,SNPP,Nominal,0.82,6.56022,3.25332
+2015-01-12 02:31,2015-01-12 01:31,Solous II & III,Night,Inside polygon,SNPP,Nominal,1.96,6.56368,3.25387
+2015-01-11 13:54,2015-01-11 12:54,Solous II & III,Day,Buffer zone,SNPP,Nominal,5.3,6.56008,3.25154
+2015-01-11 13:54,2015-01-11 12:54,Solous II & III,Day,Buffer zone,SNPP,Nominal,7.69,6.56068,3.25513
+2015-01-11 13:54,2015-01-11 12:54,Solous II & III,Day,Buffer zone,SNPP,Nominal,5.3,6.56414,3.25089
+2015-01-11 13:54,2015-01-11 12:54,Solous II & III,Day,Buffer zone,SNPP,Nominal,7.69,6.56474,3.25448

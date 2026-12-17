@@ -2,115 +2,127 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lagos Dumpsite Fire Tracker</title>
 <meta name="description" content="{{SUMMARY}}">
 <link rel="canonical" href="https://edwagge.github.io/lagos-dumpsite-fire-tracker/">
 <meta property="og:title" content="Lagos Dumpsite Fire Tracker">
 <meta property="og:description" content="{{SUMMARY}}">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#F6F4EF">
 <script type="application/ld+json">{{JSONLD}}</script>
-<link rel="preload" href="fonts/newsreader-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className+=" js"</script>
+<link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#detections">Skip to detections table</a>
+<a class="skip" href="#pane">Skip to incident log</a>
 
-<header class="mast">
- <div class="page">
-  <div class="mast-top">
-   <p class="name">Lagos Dumpsite Fire Tracker</p>
-   <nav aria-label="Links">
-    <a href="https://t.me/lagos_dump_fire">Telegram alerts</a>
-    <a href="fires.csv" download>Raw CSV</a>
-    <a href="https://github.com/edwagge/lagos-dumpsite-fire-tracker">Source</a>
-   </nav>
-  </div>
-  <p class="status num">Last checked: {{ASOF}} · Data: NASA FIRMS, VIIRS · Records from {{FROM}}</p>
- </div>
+<header class="top">
+ <h1 class="title">Lagos Dumpsite Fire Tracker</h1>
+ <p class="stat num">
+  <span>Last checked: <b>{{ASOF}}</b></span>
+  <span class="lastdet"><i class="dot" aria-hidden="true"></i>Last detection: <b>{{LASTDET}}</b></span>
+ </p>
+ <nav class="links" aria-label="Data and alerts">
+  <a href="fires.csv" download>fires.csv</a>
+  <a href="https://t.me/lagos_dump_fire">Telegram</a>
+  <a href="https://github.com/edwagge/lagos-dumpsite-fire-tracker">GitHub</a>
+ </nav>
 </header>
 
-<main class="page">
- <section class="lead" aria-labelledby="h1">
-  <div class="lead-main">
-   <h1 id="h1">{{HEADLINE}}</h1>
-   <p class="deck">{{DECK}}</p>
+<main class="bench">
+ <div class="mapwrap">
+  <div id="map" role="region" aria-label="Map of monitored dumpsites and satellite heat detections. The incident log lists the same detections." tabindex="0">
+   <p class="nomap">The map needs JavaScript. The incident log and site register hold the same data.</p>
   </div>
-  <aside class="lead-side" aria-label="Key figures">{{KEYFIGS}}</aside>
- </section>
 
- <section aria-labelledby="map-h">
-  <h2 id="map-h">Monitored sites &amp; thermal detections</h2>
-  <div class="mapbar">
-   <label><input type="checkbox" id="t-buffer"> Show buffer zone (possible off-site burns)</label>
-   <label><input type="checkbox" id="t-all" checked> Show all records since {{FROM}}</label>
-  </div>
-  <div id="map" role="region" aria-label="Map of monitored dumpsites and satellite heat detections. The detections table below lists the same data." tabindex="0">
-   <p class="nomap">The map needs JavaScript. The tables below hold the same data.</p>
-  </div>
-  <p class="fine">Solid red: detections in the last 12 months (size shows intensity). Hollow: older records. Outlines: site boundaries; dashed: 450 m buffer zone.</p>
-  <div class="scroll">
-  <table class="data" id="register">
-   <caption class="sr">Site register</caption>
-   <thead><tr><th scope="col">Site</th><th scope="col">Area</th><th scope="col">Operating status</th><th scope="col">Centre (lat, lon)</th><th scope="col">Boundary source</th><th scope="col" class="r">Fire days, 12 mo</th><th scope="col" class="r">On record</th><th scope="col" class="r">Night detections</th><th scope="col">Last detection</th></tr></thead>
-   <tbody>
-{{SITES_TABLE}}
-   </tbody>
-  </table>
-  </div>
-  <p class="fine">Operating status (open, closed, under rehabilitation, with dates) is shown only when it can be sourced. None has been verified yet. Planned sites are listed but not monitored until a boundary is verified. Boundaries as GeoJSON: <a href="sites.geojson">sites.geojson</a>. All detections: <a href="fires.csv">fires.csv</a>.</p>
- </section>
+  <details class="layers" open>
+   <summary>Layers</summary>
+   <form id="layers" aria-label="Map layers and filters">
+    <fieldset><legend>Boundary</legend>
+     <label><input type="checkbox" name="poly" checked> Polygon</label>
+     <label><input type="checkbox" name="buffer"> Buffer, 450 m</label>
+    </fieldset>
+    <fieldset><legend>Overpass</legend>
+     <label><input type="checkbox" name="pass" value="Night" checked> Night <small>~02:00</small></label>
+     <label><input type="checkbox" name="pass" value="Day" checked> Day <small>~14:00</small></label>
+    </fieldset>
+    <fieldset><legend>Satellite</legend>
+     <label><input type="checkbox" name="sat" value="SNPP" checked> SNPP</label>
+     <label><input type="checkbox" name="sat" value="NOAA-20" checked> NOAA-20</label>
+     <label><input type="checkbox" name="sat" value="NOAA-21" checked> NOAA-21</label>
+    </fieldset>
+    <fieldset><legend>Zone</legend>
+     <label><input type="checkbox" name="zone" value="Inside polygon" checked> Inside polygon</label>
+     <label><input type="checkbox" name="zone" value="Buffer zone" checked> Buffer zone <small>possible off-site</small></label>
+     <label><input type="checkbox" name="zone" value="Approx. boundary" checked> Approx. boundary</label>
+    </fieldset>
+   </form>
+  </details>
 
- <section aria-labelledby="log-h">
-  <h2 id="log-h">Activity log</h2>
-  <div class="seg" role="group" aria-label="Time range" hidden>
-   <button type="button" data-view="30d" aria-pressed="false">30 days</button><button type="button" data-view="12m" aria-pressed="true">12 months</button><button type="button" data-view="all" aria-pressed="false">All time</button>
+  <div class="legend" aria-hidden="true">
+   <span><i class="k k-hot"></i>Detection, last 12 months</span>
+   <span><i class="k k-old"></i>Older</span>
+   <span><i class="k k-poly"></i>Site polygon</span>
+   <span><i class="k k-buf"></i>Buffer</span>
   </div>
-{{ACTIVITY}}
- </section>
+ </div>
 
- <section aria-labelledby="det-h" id="detections">
-  <h2 id="det-h">Detections</h2>
-  <div class="scroll">
-  <table class="data sortable">
-   <caption class="sr">Satellite heat detections inside monitored sites, newest first</caption>
-   <thead><tr>
-    <th scope="col" data-type="text">Date / time (WAT)</th><th scope="col" data-type="text">Site</th><th scope="col" data-type="text">Pass</th><th scope="col" data-type="text">Zone</th><th scope="col" data-type="text">Satellite</th><th scope="col" data-type="text">Confidence</th><th scope="col" data-type="num" class="r">Intensity, FRP (MW)</th>
-   </tr></thead>
-   <tbody>
-{{DETECTIONS}}
-   </tbody>
-  </table>
+ <aside class="pane" id="pane" aria-label="Incident log and site details">
+  <button type="button" class="handle" aria-expanded="false" aria-controls="pane" hidden><span></span>Log, sites &amp; method</button>
+
+  <div class="panehead">
+   <div class="range" role="group" aria-label="Time range">
+    <button type="button" data-range="30" aria-pressed="false">30D</button><button type="button" data-range="365" aria-pressed="false">1Y</button><button type="button" data-range="all" aria-pressed="true">All</button>
+   </div>
+   <div class="tabs" role="tablist" aria-label="Panel">
+    <button type="button" role="tab" id="t-log" aria-controls="p-log" aria-selected="true">Incident log</button>
+    <button type="button" role="tab" id="t-sites" aria-controls="p-sites" aria-selected="false">Sites</button>
+    <button type="button" role="tab" id="t-method" aria-controls="p-method" aria-selected="false">Method</button>
+   </div>
   </div>
-  <p class="fine">{{MORE}} Full list: <a href="fires.csv" download>fires.csv</a>.</p>
- </section>
 
- <section aria-labelledby="yr-h">
-  <h2 id="yr-h">Fire days per year</h2>
-  {{YEARS}}
-  <p class="fine">{{GAP}}</p>
- </section>
+  <section id="p-log" role="tabpanel" aria-labelledby="t-log" class="panel">
+   <p class="meta num"><span id="logcount">{{COUNT}}</span> detections · newest first · times WAT · FRP in MW</p>
+   <div class="feedhead num" aria-hidden="true"><span>Date / time</span><span>Site</span><span>Pass</span><span class="r">FRP</span></div>
+   <ol class="feed" id="feed">
+{{FEED}}
+   </ol>
+  </section>
 
- <section aria-labelledby="m-h" class="method">
-  <h2 id="m-h">Methodology &amp; caveats</h2>
-  <ul>
-   <li><b>Source.</b> Thermal detections from the VIIRS instruments on the Suomi NPP, NOAA-20 and NOAA-21 satellites, via NASA FIRMS. Each detection is a pixel of about 375 m. Live data from all three is checked every three hours. History comes from NASA's archive, which covers Suomi NPP and NOAA-20; NOAA-21 is included from its recent near-real-time feed.</li>
-   <li><b>Matching.</b> A detection counts if its centre falls inside a site boundary plus a 450 m buffer. Low-confidence detections are dropped. The Zone column says whether it fell inside the boundary or only in the buffer, where it may be an off-site burn.</li>
-   <li><b>Day and night.</b> Satellites pass at about 02:00 and 14:00 WAT. Night detections point to burning waste. Afternoon detections in the dry season (December to April) may be bush or farm burning nearby.</li>
-   <li><b>Epe.</b> No landfill outline exists in OpenStreetMap, so Epe uses an approximate circle. Its detections are all afternoon passes in the dry season. Treat them as unconfirmed.</li>
-   <li><b>Boundaries.</b> Taken from OpenStreetMap where a matching landfill polygon exists. Otherwise an approximate circle centred on where satellite heat clusters. The register above says which. Neither is an official survey.</li>
-   <li><b>Undercount.</b> A satellite passes a few times a day. It cannot see fires under cloud or smoke haze, or burning below the surface. A count here is a minimum.</li>
-   <li><b>False alarms.</b> Industrial flares, incinerators and hot metal roofs near a site can trigger a detection.</li>
-   <li><b>Fire day.</b> One calendar day (WAT) with at least one detection. Satellites are merged, so a fire seen by two passes counts once.</li>
-   <li><b>Solous.</b> Solous II and III are not separated. One boundary covers the Igando site.</li>
-  </ul>
- </section>
+  <section id="p-sites" role="tabpanel" aria-labelledby="t-sites" class="panel">
+   <p class="meta">Select a site for details. Fire days on record from {{FROM}}.</p>
+   <ul class="sites" id="sitelist">
+{{SITELIST}}
+   </ul>
+   <table class="register">
+    <caption>Site register</caption>
+    <thead><tr><th scope="col">Site</th><th scope="col">Area</th><th scope="col">Status</th><th scope="col">Centre</th><th scope="col" class="r">Fire days</th><th scope="col" class="r">Night/all</th></tr></thead>
+    <tbody>
+{{REGISTER}}
+    </tbody>
+   </table>
+  </section>
+
+  <section id="p-method" role="tabpanel" aria-labelledby="t-method" class="panel method">
+   <h2>Methodology &amp; caveats</h2>
+   <dl>
+    <dt>Source</dt><dd>VIIRS thermal detections from Suomi NPP, NOAA-20 and NOAA-21, via NASA FIRMS. Pixel size about 375 m. Live feeds for all three are checked every three hours. The archive from {{FROM}} covers Suomi NPP and NOAA-20.{{GAP}}</dd>
+    <dt>Matching</dt><dd>A detection counts when its centre falls inside a site polygon or the 450 m buffer around it. Low-confidence detections are dropped. Buffer-zone detections may be off-site burns.</dd>
+    <dt>Day / night</dt><dd>Passes are about 02:00 and 14:00 WAT. Night detections are stronger evidence of burning waste. Dry-season afternoon detections can be bush or farm fires.</dd>
+    <dt>Boundaries</dt><dd>Olusosun uses the LAWMA landfill outline in OpenStreetMap. Solous uses an unnamed OpenStreetMap landfill outline, not confirmed as Solous. Epe has no outline in OpenStreetMap, so it uses an approximate circle and its detections are unconfirmed.</dd>
+    <dt>Misses</dt><dd>Underground smouldering, fires under cloud or haze, and fires between passes. Counts are a minimum.</dd>
+    <dt>False alarms</dt><dd>Industrial flares, incinerators and hot roofs near a site.</dd>
+    <dt>Status</dt><dd>Shown only with a source and date. Others read “Not verified”.</dd>
+   </dl>
+   <p class="credits">Data: NASA FIRMS (VIIRS). Map: © OpenStreetMap contributors, © CARTO. Approach credit: Bakoteh Fire Watch (The Gambia). Fonts: Newsreader, IBM Plex (SIL OFL). Code: <a href="https://github.com/edwagge/lagos-dumpsite-fire-tracker">GitHub</a>.</p>
+  </section>
+
+  <section id="drawer" class="panel drawer" hidden aria-live="polite"></section>
+ </aside>
 </main>
-
-<footer class="foot"><div class="page">
- <p>Fire data: NASA FIRMS (VIIRS), public domain. Map: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, © <a href="https://carto.com/attributions">CARTO</a>. Approach inspired by Bakoteh Fire Watch (The Gambia). Fonts: Newsreader, IBM Plex (SIL OFL). <a href="https://github.com/edwagge/lagos-dumpsite-fire-tracker">Source code</a>.</p>
-</div></footer>
 
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="app.js"></script>

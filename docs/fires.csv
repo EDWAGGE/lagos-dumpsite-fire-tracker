@@ -10,7 +10,7 @@ datetime_wat,datetime_utc,site,pass,zone,satellite,confidence,frp_mw,lat,lon
 2024-02-04 14:06,2024-02-04 13:06,Epe,Day,Approx. boundary,SNPP,Nominal,16.65,6.60280,3.98132
 2024-01-16 14:12,2024-01-16 13:12,Epe,Day,Approx. boundary,NOAA-20,Nominal,1.97,6.59604,3.97211
 2024-01-10 14:25,2024-01-10 13:25,Epe,Day,Approx. boundary,NOAA-20,Nominal,7.93,6.59610,3.97125
-2023-12-23 02:18,2023-12-23 01:18,Solous (Igando),Night,Buffer zone,NOAA-20,Nominal,2.65,6.56425,3.25490
+2023-12-23 02:18,2023-12-23 01:18,Solous II & III,Night,Buffer zone,NOAA-20,Nominal,2.65,6.56425,3.25490
 2023-02-25 14:06,2023-02-25 13:06,Epe,Day,Approx. boundary,NOAA-20,Nominal,11.08,6.60147,3.97300
 2023-02-14 14:12,2023-02-14 13:12,Epe,Day,Approx. boundary,NOAA-20,Nominal,5.22,6.61158,3.96891
 2023-01-01 14:37,2023-01-01 13:37,Epe,Day,Approx. boundary,NOAA-20,Nominal,2.66,6.60927,3.97608
@@ -43,28 +43,28 @@ datetime_wat,datetime_utc,site,pass,zone,satellite,confidence,frp_mw,lat,lon
 2018-04-29 13:21,2018-04-29 12:21,Epe,Day,Approx. boundary,NOAA-20,Nominal,3.82,6.60654,3.97621
 2018-04-29 13:21,2018-04-29 12:21,Epe,Day,Approx. boundary,NOAA-20,Nominal,3.69,6.60987,3.97233
 2018-04-18 14:18,2018-04-18 13:18,Olusosun,Day,Buffer zone,SNPP,Nominal,2.18,6.59871,3.37656
-2018-04-18 02:24,2018-04-18 01:24,Olusosun,Night,Inside boundary,NOAA-20,Nominal,1.22,6.59263,3.37680
-2018-04-18 02:24,2018-04-18 01:24,Olusosun,Night,Inside boundary,NOAA-20,Nominal,1.22,6.59609,3.37735
-2018-04-18 02:24,2018-04-18 01:24,Olusosun,Night,Inside boundary,NOAA-20,Nominal,1.22,6.59671,3.37353
+2018-04-18 02:24,2018-04-18 01:24,Olusosun,Night,Inside polygon,NOAA-20,Nominal,1.22,6.59263,3.37680
+2018-04-18 02:24,2018-04-18 01:24,Olusosun,Night,Inside polygon,NOAA-20,Nominal,1.22,6.59609,3.37735
+2018-04-18 02:24,2018-04-18 01:24,Olusosun,Night,Inside polygon,NOAA-20,Nominal,1.22,6.59671,3.37353
 2018-04-18 02:24,2018-04-18 01:24,Olusosun,Night,Buffer zone,NOAA-20,Nominal,2.19,6.60018,3.37407
-2018-03-20 02:18,2018-03-20 01:18,Olusosun,Night,Inside boundary,SNPP,Nominal,1.7,6.59261,3.37666
+2018-03-20 02:18,2018-03-20 01:18,Olusosun,Night,Inside polygon,SNPP,Nominal,1.7,6.59261,3.37666
 2018-03-19 13:40,2018-03-19 12:40,Epe,Day,Approx. boundary,SNPP,Nominal,3.28,6.61164,3.97264
 2018-03-19 02:36,2018-03-19 01:36,Olusosun,Night,Buffer zone,SNPP,Nominal,1.78,6.59186,3.37694
-2018-03-15 02:11,2018-03-15 01:11,Olusosun,Night,Inside boundary,SNPP,Nominal,2.06,6.59392,3.37734
-2018-03-15 02:11,2018-03-15 01:11,Olusosun,Night,Inside boundary,SNPP,Nominal,2.06,6.59726,3.37786
-2018-03-07 14:05,2018-03-07 13:05,Olusosun,Day,Inside boundary,SNPP,Nominal,10.16,6.59654,3.37625
-2017-12-25 02:12,2017-12-25 01:12,Olusosun,Night,Inside boundary,SNPP,Nominal,1.11,6.59431,3.37398
+2018-03-15 02:11,2018-03-15 01:11,Olusosun,Night,Inside polygon,SNPP,Nominal,2.06,6.59392,3.37734
+2018-03-15 02:11,2018-03-15 01:11,Olusosun,Night,Inside polygon,SNPP,Nominal,2.06,6.59726,3.37786
+2018-03-07 14:05,2018-03-07 13:05,Olusosun,Day,Inside polygon,SNPP,Nominal,10.16,6.59654,3.37625
+2017-12-25 02:12,2017-12-25 01:12,Olusosun,Night,Inside polygon,SNPP,Nominal,1.11,6.59431,3.37398
 2017-03-14 14:18,2017-03-14 13:18,Epe,Day,Approx. boundary,SNPP,Nominal,2.09,6.60268,3.97677
 2017-02-23 02:30,2017-02-23 01:30,Olusosun,Night,Buffer zone,SNPP,Nominal,6.01,6.59054,3.37768
 2017-02-23 02:30,2017-02-23 01:30,Olusosun,Night,Buffer zone,SNPP,Nominal,10.18,6.59130,3.37315
-2017-02-23 02:30,2017-02-23 01:30,Olusosun,Night,Inside boundary,SNPP,Nominal,6.89,6.59431,3.37830
-2017-02-23 02:30,2017-02-23 01:30,Olusosun,Night,Inside boundary,SNPP,Nominal,14.38,6.59506,3.37375
+2017-02-23 02:30,2017-02-23 01:30,Olusosun,Night,Inside polygon,SNPP,Nominal,6.89,6.59431,3.37830
+2017-02-23 02:30,2017-02-23 01:30,Olusosun,Night,Inside polygon,SNPP,Nominal,14.38,6.59506,3.37375
 2017-02-22 02:49,2017-02-22 01:49,Olusosun,Night,Buffer zone,SNPP,Nominal,0.5,6.59170,3.37637
 2017-02-22 02:49,2017-02-22 01:49,Olusosun,Night,Buffer zone,SNPP,Nominal,0.66,6.59225,3.37331
-2017-02-22 02:49,2017-02-22 01:49,Olusosun,Night,Inside boundary,SNPP,Nominal,3.56,6.59601,3.37702
-2017-02-22 02:49,2017-02-22 01:49,Olusosun,Night,Inside boundary,SNPP,Nominal,5.21,6.59654,3.37393
-2017-02-22 02:49,2017-02-22 01:49,Olusosun,Night,Inside boundary,SNPP,Nominal,2.54,6.59687,3.37725
-2017-02-22 02:49,2017-02-22 01:49,Olusosun,Night,Inside boundary,SNPP,Nominal,2.35,6.59742,3.37417
+2017-02-22 02:49,2017-02-22 01:49,Olusosun,Night,Inside polygon,SNPP,Nominal,3.56,6.59601,3.37702
+2017-02-22 02:49,2017-02-22 01:49,Olusosun,Night,Inside polygon,SNPP,Nominal,5.21,6.59654,3.37393
+2017-02-22 02:49,2017-02-22 01:49,Olusosun,Night,Inside polygon,SNPP,Nominal,2.54,6.59687,3.37725
+2017-02-22 02:49,2017-02-22 01:49,Olusosun,Night,Inside polygon,SNPP,Nominal,2.35,6.59742,3.37417
 2017-02-22 02:49,2017-02-22 01:49,Olusosun,Night,Buffer zone,SNPP,Nominal,2.35,6.59797,3.37107
 2017-02-20 14:31,2017-02-20 13:31,Olusosun,Day,Buffer zone,SNPP,Nominal,5.76,6.59769,3.37360
 2016-04-14 13:42,2016-04-14 12:42,Epe,Day,Approx. boundary,SNPP,Nominal,3.27,6.61431,3.97449
@@ -73,9 +73,9 @@ datetime_wat,datetime_utc,site,pass,zone,satellite,confidence,frp_mw,lat,lon
 2016-03-04 14:51,2016-03-04 13:51,Epe,Day,Approx. boundary,SNPP,Nominal,3.32,6.60415,3.96578
 2016-01-17 14:33,2016-01-17 13:33,Epe,Day,Approx. boundary,SNPP,Nominal,15.93,6.60370,3.97874
 2015-02-16 14:18,2015-02-16 13:18,Epe,Day,Approx. boundary,SNPP,Nominal,5.62,6.60361,3.97635
-2015-01-12 02:31,2015-01-12 01:31,Solous (Igando),Night,Buffer zone,SNPP,Nominal,0.82,6.56022,3.25332
-2015-01-12 02:31,2015-01-12 01:31,Solous (Igando),Night,Inside boundary,SNPP,Nominal,1.96,6.56368,3.25387
-2015-01-11 13:54,2015-01-11 12:54,Solous (Igando),Day,Buffer zone,SNPP,Nominal,5.3,6.56008,3.25154
-2015-01-11 13:54,2015-01-11 12:54,Solous (Igando),Day,Buffer zone,SNPP,Nominal,7.69,6.56068,3.25513
-2015-01-11 13:54,2015-01-11 12:54,Solous (Igando),Day,Buffer zone,SNPP,Nominal,5.3,6.56414,3.25089
-2015-01-11 13:54,2015-01-11 12:54,Solous (Igando),Day,Buffer zone,SNPP,Nominal,7.69,6.56474,3.25448
+2015-01-12 02:31,2015-01-12 01:31,Solous II & III,Night,Buffer zone,SNPP,Nominal,0.82,6.56022,3.25332
+2015-01-12 02:31,2015-01-12 01:31,Solous II & III,Night,Inside polygon,SNPP,Nominal,1.96,6.56368,3.25387
+2015-01-11 13:54,2015-01-11 12:54,Solous II & III,Day,Buffer zone,SNPP,Nominal,5.3,6.56008,3.25154
+2015-01-11 13:54,2015-01-11 12:54,Solous II & III,Day,Buffer zone,SNPP,Nominal,7.69,6.56068,3.25513
+2015-01-11 13:54,2015-01-11 12:54,Solous II & III,Day,Buffer zone,SNPP,Nominal,5.3,6.56414,3.25089
+2015-01-11 13:54,2015-01-11 12:54,Solous II & III,Day,Buffer zone,SNPP,Nominal,7.69,6.56474,3.25448
