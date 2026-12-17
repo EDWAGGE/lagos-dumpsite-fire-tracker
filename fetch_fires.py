@@ -57,6 +57,8 @@ def main():
         n = [x for x in new if x["site"] == site]
         telegram(f"🔥 Satellite fire spot at {site} dumpsite: {len(n)} new detection(s), "
                  f"latest {n[-1]['date']}. Map: see the tracker website.")
+    if os.getenv("TEST_ALERT") == "true":
+        telegram("✅ Test message from the Lagos Dumpsite Fire Tracker. Alerts are working.")
     print(f"{len(new)} new fire spots on dumpsites")
 
 main()
