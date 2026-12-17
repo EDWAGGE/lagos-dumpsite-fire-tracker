@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lagos Dumpsite Fire Tracker</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>body{margin:0;font-family:system-ui,sans-serif}header{padding:12px 16px;background:#1b2a2f;color:#fff}
+h1{margin:0;font-size:1.2rem}#map{height:60vh}#t{padding:12px 16px;overflow-x:auto}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left}small{color:#bbb}</style></head>
+<body><header><h1>Lagos Dumpsite Fire Tracker</h1>
+<small>Satellite heat spots (NASA VIIRS) on Lagos dumpsites. Satellites miss underground and under-cloud fires.</small></header>
+<div id="map"></div><div id="t"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map=L.map('map').setView([6.55,3.4],10);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+Promise.all([fetch('sites.json').then(r=>r.json()),fetch('fires.json').then(r=>r.json())]).then(([sites,fires])=>{
+ const count={};fires.forEach(f=>count[f.site]=(count[f.site]||0)+1);
+ sites.forEach(s=>L.circle([s.lat,s.lon],{radius:s.radius_m,color:'#2a7',weight:2}).addTo(map)
+   .bindPopup(`<b>${s.name}</b><br>${count[s.name]||0} fire spots recorded`));
+ fires.forEach(f=>L.circleMarker([f.lat,f.lon],{radius:6,color:'#d33',fillOpacity:.7}).addTo(map)
+   .bindPopup(`${f.site}<br>${f.date} ${f.time} UTC<br>Strength ${f.frp} MW`));
+ const rows=sites.map(s=>{const m=new Date().toISOString().slice(0,7);
+  const n=fires.filter(f=>f.site==s.name);
+  return `<tr><td>${s.name}</td><td>${n.filter(f=>f.date.startsWith(m)).length}</td><td>${n.length}</td></tr>`}).join('');
+ document.getElementById('t').innerHTML=`<table><tr><th>Dumpsite</th><th>Fire spots this month</th><th>Total recorded</th></tr>${rows}</table>`;
+});
+</script></body></html>
