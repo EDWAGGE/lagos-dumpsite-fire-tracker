@@ -8,17 +8,19 @@ from shapely.ops import transform
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUFFER_M = 450
-ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
 
 def overpass(lat, lon):
+    import subprocess
     q = f'[out:json][timeout:60];(way["landuse"="landfill"](around:3500,{lat},{lon});relation["landuse"="landfill"](around:3500,{lat},{lon}););out geom tags;'
     for url in ENDPOINTS:
         for _ in range(2):
+            r = subprocess.run(["curl", "-4", "-sS", "--max-time", "90", "-A", "dumpsite-fire-tracker",
+                                "--data-urlencode", "data=" + q, url], capture_output=True, text=True)
             try:
-                data = urllib.parse.urlencode({"data": q}).encode()
-                return json.load(urllib.request.urlopen(urllib.request.Request(url, data, headers={"User-Agent": "dumpsite-fire-tracker"}), timeout=90))["elements"]
-            except Exception as e:
-                print("overpass retry:", url, e); time.sleep(10)
+                return json.loads(r.stdout)["elements"]
+            except Exception:
+                print("overpass retry:", url, (r.stderr or r.stdout)[:150].replace("\n", " ")); time.sleep(8)
     return []
 
 def rings(el):
