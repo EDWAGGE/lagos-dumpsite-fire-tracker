@@ -1,0 +1,407 @@
+{
+ "failed": [
+  [
+   "VIIRS_SNPP_SP",
+   "2021-06-23",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-06-28",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-07-03",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-07-08",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-07-13",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-07-18",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-07-23",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-07-28",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-08-02",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-08-07",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-08-12",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-08-17",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-08-22",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-08-27",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-09-01",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-09-06",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-09-11",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-09-16",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-09-21",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-09-26",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-10-01",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-10-06",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-10-11",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-10-16",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-10-21",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-10-26",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2021-10-31",
+   "no response"
+  ],
+  [
+   "VIIRS_SNPP_SP",
+   "2022-03-20",
+   "no response"
+  ],
+  [
+   "VIIRS_NOAA20_SP",
+   "2020-03-11",
+   "no response"
+  ],
+  [
+   "VIIRS_NOAA20_SP",
+   "2020-03-16",
+   "no response"
+  ],
+  [
+   "VIIRS_NOAA20_SP",
+   "2020-03-21",
+   "no response"
+  ],
+  [
+   "VIIRS_NOAA20_SP",
+   "2020-03-26",
+   "no response"
+  ],
+  [
+   "VIIRS_NOAA20_SP",
+   "2020-03-31",
+   "no response"
+  ],
+  [
+   "VIIRS_NOAA20_SP",
+   "2020-04-05",
+   "no response"
+  ],
+  [
+   "VIIRS_NOAA20_SP",
+   "2020-04-10",
+   "no response"
+  ],
+  [
+   "VIIRS_NOAA20_SP",
+   "2020-04-15",
+   "no response"
+  ],
+  [
+   "VIIRS_NOAA20_SP",
+   "2020-04-20",
+   "no response"
+  ],
+  [
+   "VIIRS_NOAA20_SP",
+   "2020-04-25",
+   "no response"
+  ],
+  [
+   "VIIRS_NOAA20_SP",
+   "2020-04-30",
+   "no response"
+  ],
+  [
+   "VIIRS_NOAA20_SP",
+   "2020-05-05",
+   "no response"
+  ],
+  [
+   "VIIRS_NOAA20_SP",
+   "2020-05-10",
+   "no response"
+  ],
+  [
+   "VIIRS_NOAA20_SP",
+   "2020-05-15",
+   "no response"
+  ],
+  [
+   "VIIRS_NOAA20_SP",
+   "2020-05-20",
+   "no response"
+  ],
+  [
+   "VIIRS_NOAA20_SP",
+   "2020-05-25",
+   "no response"
+  ],
+  [
+   "VIIRS_NOAA20_SP",
+   "2020-05-30",
+   "no response"
+  ],
+  [
+   "VIIRS_NOAA20_SP",
+   "2020-06-04",
+   "no response"
+  ],
+  [
+   "VIIRS_NOAA20_SP",
+   "2020-06-09",
+   "no response"
+  ],
+  [
+   "VIIRS_NOAA20_SP",
+   "2020-06-14",
+   "no response"
+  ],
+  [
+   "VIIRS_NOAA20_SP",
+   "2020-06-19",
+   "no response"
+  ],
+  [
+   "VIIRS_NOAA20_SP",
+   "2020-06-24",
+   "no response"
+  ]
+ ],
+ "n_failed": 57,
+ "hotspot_clusters_within_3km": {
+  "Olusosun": [
+   [
+    "6.581,3.374",
+    5
+   ],
+   [
+    "6.579,3.374",
+    4
+   ],
+   [
+    "6.582,3.374",
+    4
+   ],
+   [
+    "6.597,3.374",
+    3
+   ],
+   [
+    "6.582,3.373",
+    3
+   ],
+   [
+    "6.581,3.376",
+    3
+   ],
+   [
+    "6.58,3.374",
+    3
+   ],
+   [
+    "6.596,3.377",
+    2
+   ],
+   [
+    "6.579,3.376",
+    2
+   ],
+   [
+    "6.593,3.377",
+    2
+   ],
+   [
+    "6.58,3.376",
+    2
+   ],
+   [
+    "6.579,3.372",
+    2
+   ]
+  ],
+  "Solous (Igando)": [
+   [
+    "6.56,3.252",
+    1
+   ],
+   [
+    "6.561,3.255",
+    1
+   ],
+   [
+    "6.564,3.251",
+    1
+   ],
+   [
+    "6.565,3.254",
+    1
+   ],
+   [
+    "6.56,3.253",
+    1
+   ],
+   [
+    "6.564,3.254",
+    1
+   ],
+   [
+    "6.535,3.23",
+    1
+   ],
+   [
+    "6.569,3.23",
+    1
+   ],
+   [
+    "6.58,3.225",
+    1
+   ],
+   [
+    "6.567,3.224",
+    1
+   ],
+   [
+    "6.568,3.228",
+    1
+   ],
+   [
+    "6.57,3.226",
+    1
+   ]
+  ],
+  "Epe": [
+   [
+    "6.609,3.976",
+    3
+   ],
+   [
+    "6.598,3.978",
+    2
+   ],
+   [
+    "6.57,3.962",
+    2
+   ],
+   [
+    "6.6,3.964",
+    2
+   ],
+   [
+    "6.604,3.978",
+    2
+   ],
+   [
+    "6.588,4.001",
+    1
+   ],
+   [
+    "6.616,3.972",
+    1
+   ],
+   [
+    "6.586,3.994",
+    1
+   ],
+   [
+    "6.563,3.978",
+    1
+   ],
+   [
+    "6.604,3.976",
+    1
+   ],
+   [
+    "6.594,3.983",
+    1
+   ],
+   [
+    "6.601,3.963",
+    1
+   ]
+  ]
+ }
+}
