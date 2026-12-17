@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lagos Dumpsite Fire Tracker</title>
+<meta name="description" content="Satellite-detected heat on Lagos dumpsites, from NASA VIIRS data. Updated every three hours.">
+<link rel="preload" href="fonts/newsreader-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#detections">Skip to detections table</a>
+
+<header class="mast">
+ <div class="page">
+  <div class="mast-top">
+   <p class="name">Lagos Dumpsite Fire Tracker</p>
+   <nav aria-label="Links">
+    <a href="https://t.me/lagos_dump_fire">Telegram alerts</a>
+    <a href="fires.csv" download>Raw CSV</a>
+    <a href="https://github.com/edwagge/lagos-dumpsite-fire-tracker">Source</a>
+   </nav>
+  </div>
+  <p class="status num">Last checked: {{ASOF}} · Data: NASA FIRMS, VIIRS · Records from {{FROM}}</p>
+ </div>
+</header>
+
+<main class="page">
+ <section class="lead" aria-labelledby="h1">
+  <div class="lead-main">
+   <h1 id="h1">{{HEADLINE}}</h1>
+   <p class="deck">{{DECK}}</p>
+  </div>
+  <aside class="lead-side" aria-label="Key figures">{{KEYFIGS}}</aside>
+ </section>
+
+ <section aria-labelledby="map-h">
+  <h2 id="map-h">Monitored sites &amp; thermal detections</h2>
+  <div class="mapbar">
+   <label><input type="checkbox" id="t-buffer"> Show 450 m buffer</label>
+   <label><input type="checkbox" id="t-all"> Show all records since {{FROM}}</label>
+  </div>
+  <div id="map" role="region" aria-label="Map of monitored dumpsites and satellite heat detections. The detections table below lists the same data." tabindex="0">
+   <p class="nomap">The map needs JavaScript. The tables below hold the same data.</p>
+  </div>
+  <p class="fine">Red points: detections in the last 30 days (size shows intensity). Hollow points: older records. Outlines: site boundaries.</p>
+  <div class="scroll">
+  <table class="data" id="register">
+   <caption class="sr">Site register</caption>
+   <thead><tr><th scope="col">Site</th><th scope="col">Area</th><th scope="col">Monitoring</th><th scope="col">Boundary source</th><th scope="col">Operating status</th><th scope="col" class="r">Fire days, 30 d</th><th scope="col" class="r">On record</th></tr></thead>
+   <tbody>
+{{SITES_TABLE}}
+   </tbody>
+  </table>
+  </div>
+  <p class="fine">Operating status (open, closed, under rehabilitation, with dates) is shown only when it can be sourced. None has been verified yet. Planned sites are listed but not monitored until a boundary is verified.</p>
+ </section>
+
+ <section aria-labelledby="log-h">
+  <h2 id="log-h">30-day activity log</h2>
+  <p class="fine nomargin">One square per day. Red marks a fire day.</p>
+  <div class="log">
+{{ACTIVITY}}
+  </div>
+ </section>
+
+ <section aria-labelledby="det-h" id="detections">
+  <h2 id="det-h">Detections</h2>
+  <div class="scroll">
+  <table class="data sortable">
+   <caption class="sr">Satellite heat detections inside monitored sites, newest first</caption>
+   <thead><tr>
+    <th scope="col" data-type="text">Date / time (WAT)</th><th scope="col" data-type="text">Site</th><th scope="col" data-type="text">Satellite</th><th scope="col" data-type="text">Confidence</th><th scope="col" data-type="num" class="r">Intensity, FRP (MW)</th>
+   </tr></thead>
+   <tbody>
+{{DETECTIONS}}
+   </tbody>
+  </table>
+  </div>
+  <p class="fine">{{MORE}} Full list: <a href="fires.csv" download>fires.csv</a>.</p>
+ </section>
+
+ <section aria-labelledby="yr-h">
+  <h2 id="yr-h">Fire days per year</h2>
+  {{YEARS}}
+  <p class="fine">{{GAP}}</p>
+ </section>
+
+ <section aria-labelledby="m-h" class="method">
+  <h2 id="m-h">Methodology &amp; caveats</h2>
+  <ul>
+   <li><b>Source.</b> Thermal detections from the VIIRS instruments on the Suomi NPP, NOAA-20 and NOAA-21 satellites, via NASA FIRMS. Each detection is a pixel of about 375 m. Live data is checked every three hours; history comes from NASA's archive.</li>
+   <li><b>Matching.</b> A detection counts if its centre falls inside a site boundary plus a 450 m buffer. Low-confidence detections are dropped.</li>
+   <li><b>Boundaries.</b> Taken from OpenStreetMap where a matching landfill polygon exists. Otherwise an approximate circle centred on where satellite heat clusters. The register above says which. Neither is an official survey.</li>
+   <li><b>Undercount.</b> A satellite passes a few times a day. It cannot see fires under cloud or smoke haze, or burning below the surface. A count here is a minimum.</li>
+   <li><b>False alarms.</b> Industrial flares, incinerators and hot metal roofs near a site can trigger a detection.</li>
+   <li><b>Fire day.</b> One calendar day (WAT) with at least one detection. Satellites are merged, so a fire seen by two passes counts once.</li>
+   <li><b>Solous.</b> Solous II and III are not separated. One boundary covers the Igando site.</li>
+  </ul>
+ </section>
+</main>
+
+<footer class="foot"><div class="page">
+ <p>Fire data: NASA FIRMS (VIIRS), public domain. Map: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, © <a href="https://carto.com/attributions">CARTO</a>. Approach inspired by Bakoteh Fire Watch (The Gambia). Fonts: Newsreader, IBM Plex (SIL OFL). <a href="https://github.com/edwagge/lagos-dumpsite-fire-tracker">Source code</a>.</p>
+</div></footer>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

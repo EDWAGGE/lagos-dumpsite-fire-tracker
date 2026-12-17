@@ -8,6 +8,7 @@ on:
         default: "false"
 permissions:
   contents: write
+concurrency: data-writes
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -21,6 +22,7 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT: ${{ secrets.TELEGRAM_CHAT }}
           TEST_ALERT: ${{ github.event.inputs.test_alert }}
+      - run: python render_static.py
       - run: |
           git config user.name "fire-bot"; git config user.email "bot@users.noreply.github.com"
-          git add docs/fires.json docs/status.json; git diff --cached --quiet || git commit -m "Update fires"; git push
+          git add docs; git diff --cached --quiet || git commit -m "Update fires"; git push

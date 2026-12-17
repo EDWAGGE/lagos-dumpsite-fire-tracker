@@ -1,0 +1,18 @@
+name: Update site boundaries
+on: workflow_dispatch
+permissions:
+  contents: write
+concurrency: data-writes
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install shapely
+      - run: python build_sites.py
+      - run: python render_static.py
+      - run: |
+          git config user.name "fire-bot"; git config user.email "bot@users.noreply.github.com"
+          git add docs; git diff --cached --quiet || git commit -m "Update site boundaries"; git pull --rebase origin main; git push

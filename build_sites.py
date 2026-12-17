@@ -1,0 +1,83 @@
+"""Build docs/sites.geojson: one boundary polygon and one buffered polygon per monitored site.
+Boundary comes from OpenStreetMap (landuse=landfill) when a good match exists,
+otherwise an approximate circle around the place where satellite heat clusters.
+Run by the 'Update site boundaries' GitHub workflow. Needs: pip install shapely"""
+import json, math, os, time, urllib.request, urllib.parse
+from shapely.geometry import Polygon, Point
+from shapely.ops import transform
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BUFFER_M = 450
+ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+
+def overpass(lat, lon):
+    q = f'[out:json][timeout:60];(way["landuse"="landfill"](around:3500,{lat},{lon});relation["landuse"="landfill"](around:3500,{lat},{lon}););out geom tags;'
+    for url in ENDPOINTS:
+        for _ in range(2):
+            try:
+                data = urllib.parse.urlencode({"data": q}).encode()
+                return json.load(urllib.request.urlopen(urllib.request.Request(url, data, headers={"User-Agent": "dumpsite-fire-tracker"}), timeout=90))["elements"]
+            except Exception as e:
+                print("overpass retry:", url, e); time.sleep(10)
+    return []
+
+def rings(el):
+    """closed rings (lon,lat) from a way or from the outer members of a relation"""
+    out = []
+    geoms = [el["geometry"]] if el["type"] == "way" and "geometry" in el else \
+            [m["geometry"] for m in el.get("members", []) if m.get("role") == "outer" and "geometry" in m]
+    for g in geoms:
+        pts = [(p["lon"], p["lat"]) for p in g]
+        if len(pts) >= 4 and pts[0] == pts[-1]:
+            out.append(pts)
+    return out
+
+def metres_frame(lat0, lon0):
+    kx, ky = 111320 * math.cos(math.radians(lat0)), 110574
+    fwd = lambda x, y, z=None: ((x - lon0) * kx, (y - lat0) * ky)
+    inv = lambda x, y, z=None: (x / kx + lon0, y / ky + lat0)
+    return fwd, inv
+
+def feature(site, kind, poly, source):
+    return {"type": "Feature", "geometry": json.loads(json.dumps(poly.__geo_interface__)),
+            "properties": {"id": site["id"], "name": site["name"], "area": site.get("area", ""),
+                           "kind": kind, "monitoring": "active", "boundary_source": source,
+                           "note": site.get("note", "")}}
+
+def main():
+    cfg = json.load(open(os.path.join(HERE, "sites_config.json")))
+    feats, report = [], []
+    for s in cfg:
+        if s["monitoring"] != "active":
+            feats.append({"type": "Feature", "geometry": None, "properties": {
+                "id": s["id"], "name": s["name"], "area": s.get("area", ""), "kind": "planned",
+                "monitoring": "planned", "boundary_source": "none", "note": s.get("note", "")}})
+            continue
+        fwd, inv = metres_frame(s["lat"], s["lon"])
+        best, source = None, None
+        cands = []
+        for el in overpass(s["lat"], s["lon"]):
+            for r in rings(el):
+                p = Polygon(r)
+                if not p.is_valid: p = p.buffer(0)
+                pm = transform(fwd, p)
+                ha = pm.area / 1e4
+                if 3 <= ha <= 800:
+                    name = (el.get("tags", {}).get("name") or "").lower()
+                    cands.append((0 if s["osm_name"].lower() in name else 1,
+                                  0 if pm.contains(Point(0, 0)) else 1,
+                                  pm.centroid.distance(Point(0, 0)), p, f'{el["type"]}/{el["id"]}', ha))
+        if cands:
+            cands.sort(key=lambda c: c[:3])
+            best, source = cands[0][3], f"OpenStreetMap {cands[0][4]}"
+            print(s["name"], "OSM", cands[0][4], round(cands[0][5]), "ha, name-match" if cands[0][0] == 0 else "no name match")
+        else:
+            circle = Point(0, 0).buffer(s["radius_m"], 32)
+            best, source = transform(inv, circle), "approximate circle (centred on satellite heat clusters)"
+            print(s["name"], "fallback circle")
+        buf = transform(inv, transform(fwd, best).buffer(BUFFER_M, 16)).simplify(0.00003)
+        feats.append(feature(s, "boundary", best.simplify(0.00001), source))
+        feats.append(feature(s, "buffer", buf, source))
+    json.dump({"type": "FeatureCollection", "features": feats}, open(os.path.join(HERE, "docs", "sites.geojson"), "w"))
+
+main()

@@ -4,198 +4,161 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lagos Dumpsite Fire Tracker</title>
-<meta name="description" content="Satellite-detected fires on Lagos dumpsites, updated every 3 hours from NASA data.">
+<meta name="description" content="Satellite-detected heat on Lagos dumpsites, from NASA VIIRS data. Updated every three hours.">
+<link rel="preload" href="fonts/newsreader-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-<style>
-:root{--paper:#f5f1e8;--card:#fbf9f4;--ink:#1c1a17;--mute:#6b665c;--line:#ddd6c6;--fire:#b8330a;--site:#2f5d50}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.serif{font-family:Georgia,"Times New Roman",serif}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
-nav{border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:54px}
-.brand{font-weight:700;font-size:.74rem;line-height:1.25;letter-spacing:.09em;text-transform:uppercase}
-.brand i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--fire);margin-right:8px}
-.btn{white-space:nowrap;background:var(--ink);color:#fff;text-decoration:none;font-size:.85rem;font-weight:600;padding:8px 14px;border-radius:999px}
-.hero{padding:44px 0 30px}
-.kicker{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
-.big{font-family:Georgia,serif;font-size:clamp(5rem,26vw,9rem);line-height:.9;margin:0;color:var(--fire);font-weight:400}
-.hero h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.4rem,5vw,2rem);line-height:1.25;margin:14px 0 12px;max-width:680px}
-.meta{color:var(--mute);font-size:.88rem;margin:0}
-.note{margin-top:16px;padding:12px 14px;background:var(--card);border-left:3px solid var(--site);font-size:.92rem;max-width:680px}
-section{padding:30px 0;border-top:1px solid var(--line)}
-h2{font-family:Georgia,serif;font-weight:400;font-size:1.5rem;margin:0 0 6px}
-.sub{color:var(--mute);margin:0 0 16px;font-size:.92rem}
-#map{height:55vh;min-height:320px;max-height:520px;border:1px solid var(--line);border-radius:6px}
-.leaflet-tile-pane{filter:grayscale(.85) contrast(.95) sepia(.1)}
-.sites{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.site{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
-.site h3{margin:0 0 10px;font-size:1rem}
-.nums{display:flex;gap:18px;margin-bottom:12px}
-.nums b{display:block;font-family:Georgia,serif;font-size:1.9rem;font-weight:400;line-height:1.1}
-.nums span{font-size:.74rem;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
-svg.bars{width:100%;height:54px;display:block}
-.axis{display:flex;justify-content:space-between;font-size:.72rem;color:var(--mute);margin-top:4px}
-table{width:100%;border-collapse:collapse;font-size:.9rem}
-th{text-align:left;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:600}
-td,th{padding:9px 6px;border-bottom:1px solid var(--line)}
-.empty{color:var(--mute);padding:14px 0}
-.cols{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.cols p,.cols li{font-size:.95rem;margin:0 0 10px}
-.cols ul{padding-left:18px;margin:0}
-@media(min-width:860px){
- .wrap{padding:0 32px}
- .hero{padding:72px 0 52px}
- .hero .wrap{display:grid;grid-template-columns:auto 1fr;column-gap:56px;align-items:end}
- .hero .kicker{grid-column:1/-1}
- .big{font-size:11rem}
- .hero h1{font-size:2.3rem;margin-top:0}
- .hero .meta,.hero .note{grid-column:2}
- .hero #note{margin-top:14px}
- section{padding:52px 0}
- h2{font-size:1.8rem}
- #map{height:520px}
- .sites{grid-template-columns:repeat(3,1fr)}
- .site{padding:22px}
- svg.bars{height:72px}
-}
-footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:.84rem}
-footer a{color:inherit}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav><div class="wrap"><span class="brand"><i></i>Lagos Dumpsite Fire Tracker</span>
-<a class="btn" href="https://t.me/lagos_dump_fire">Telegram alerts</a></div></nav>
+<a class="skip" href="#detections">Skip to detections table</a>
 
-<header class="hero"><div class="wrap">
- <p class="kicker">Last 30 days · satellite detections</p>
- <p class="big" id="total">–</p>
- <h1 id="headline">Loading the latest satellite data…</h1>
- <p class="meta" id="meta"></p>
- <div class="note" id="note" hidden></div>
-</div></header>
-
-<section><div class="wrap">
- <h2>Where the fires are</h2>
- <p class="sub">Green circles mark the monitored dumpsites. Red dots are heat spots seen by satellite. Tap one for details.</p>
- <div id="map"></div>
-</div></section>
-
-<section><div class="wrap">
- <h2>Dumpsite by dumpsite</h2>
- <p class="sub">Each bar is one day over the last 30 days. A tall bar means more heat spots that day.</p>
- <div class="sites" id="sites"></div>
-</div></section>
-
-<section><div class="wrap">
- <h2>Years of history</h2>
- <p class="sub" id="histsub"></p>
- <div class="sites" id="years"></div>
-</div></section>
-
-<section><div class="wrap">
- <h2>Latest detections</h2>
- <div id="recent"></div>
-</div></section>
-
-<section><div class="wrap cols">
- <div>
-  <h2>Why this matters</h2>
-  <p>Burning waste releases smoke full of fine particles and toxic gases. People living and working around a dumpsite breathe it, and nobody keeps a public record of how often it happens.</p>
-  <p>A steady record of dates and places gives residents, journalists and officials something concrete to point to.</p>
+<header class="mast">
+ <div class="page">
+  <div class="mast-top">
+   <p class="name">Lagos Dumpsite Fire Tracker</p>
+   <nav aria-label="Links">
+    <a href="https://t.me/lagos_dump_fire">Telegram alerts</a>
+    <a href="fires.csv" download>Raw CSV</a>
+    <a href="https://github.com/edwagge/lagos-dumpsite-fire-tracker">Source</a>
+   </nav>
+  </div>
+  <p class="status num">Last checked: PENDING FIRST RUN · Data: NASA FIRMS, VIIRS · Records from 1 Jan 2015</p>
  </div>
- <div>
-  <h2>How it works, and its limits</h2>
+</header>
+
+<main class="page">
+ <section class="lead" aria-labelledby="h1">
+  <div class="lead-main">
+   <h1 id="h1">Satellite heat detected on 1 of 3 monitored Lagos dumpsites in the last 30 days</h1>
+   <p class="deck">Sites with detections: Olusosun (2 days).</p>
+  </div>
+  <aside class="lead-side" aria-label="Key figures"><dl class="figs">
+<div><dt>Fire days, last 30 days</dt><dd class="num big">2</dd></div>
+<div><dt>Fire days, 2026 to date</dt><dd class="num big">6</dd></div>
+<div><dt>Fire days on record, from 1 Jan 2015</dt><dd class="num big">87</dd></div>
+<div><dt>Sites</dt><dd class="num">3 monitored, 2 planned</dd></div>
+</dl>
+<p class="fine">A fire day is one calendar day (WAT) on which a satellite detected heat inside a site's buffered boundary. Both satellites are merged.</p></aside>
+ </section>
+
+ <section aria-labelledby="map-h">
+  <h2 id="map-h">Monitored sites &amp; thermal detections</h2>
+  <div class="mapbar">
+   <label><input type="checkbox" id="t-buffer"> Show 450 m buffer</label>
+   <label><input type="checkbox" id="t-all"> Show all records since 1 Jan 2015</label>
+  </div>
+  <div id="map" role="region" aria-label="Map of monitored dumpsites and satellite heat detections. The detections table below lists the same data." tabindex="0">
+   <p class="nomap">The map needs JavaScript. The tables below hold the same data.</p>
+  </div>
+  <p class="fine">Red points: detections in the last 30 days (size shows intensity). Hollow points: older records. Outlines: site boundaries.</p>
+  <div class="scroll">
+  <table class="data" id="register">
+   <caption class="sr">Site register</caption>
+   <thead><tr><th scope="col">Site</th><th scope="col">Area</th><th scope="col">Monitoring</th><th scope="col">Boundary source</th><th scope="col">Operating status</th><th scope="col" class="r">Fire days, 30 d</th><th scope="col" class="r">On record</th></tr></thead>
+   <tbody>
+<tr><th scope="row">Olusosun</th><td>Ojota</td><td>Active</td><td>approximate circle (centred on satellite heat clusters)</td><td>Not verified</td><td class="num r">2</td><td class="num r">46</td></tr>
+<tr><th scope="row">Solous (Igando)</th><td>Igando</td><td>Active</td><td>approximate circle (centred on satellite heat clusters)</td><td>Not verified</td><td class="num r">0</td><td class="num r">4</td></tr>
+<tr><th scope="row">Epe</th><td>Epe</td><td>Active</td><td>approximate circle (centred on satellite heat clusters)</td><td>Not verified</td><td class="num r">0</td><td class="num r">37</td></tr>
+<tr><th scope="row">Badagry</th><td>Badagry</td><td>Planned</td><td>No boundary yet</td><td>Not verified</td><td class="num r">—</td><td class="num r">—</td></tr>
+<tr><th scope="row">Owuelepe</th><td>Ikorodu</td><td>Planned</td><td>No boundary yet</td><td>Not verified</td><td class="num r">—</td><td class="num r">—</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p class="fine">Operating status (open, closed, under rehabilitation, with dates) is shown only when it can be sourced. None has been verified yet. Planned sites are listed but not monitored until a boundary is verified.</p>
+ </section>
+
+ <section aria-labelledby="log-h">
+  <h2 id="log-h">30-day activity log</h2>
+  <p class="fine nomargin">One square per day. Red marks a fire day.</p>
+  <div class="log">
+<div class="logrow"><div class="logname">Olusosun<span>Ojota</span></div><svg class="strip" viewBox="0 0 298 22" role="img" aria-label="Olusosun, last 30 days. Fire days: 3 Dec 2026, 8 Dec 2026."><rect x="0" y="0" width="8" height="22" class="cold"><title>18 Nov 2026: 0 detections</title></rect><rect x="10" y="0" width="8" height="22" class="cold"><title>19 Nov 2026: 0 detections</title></rect><rect x="20" y="0" width="8" height="22" class="cold"><title>20 Nov 2026: 0 detections</title></rect><rect x="30" y="0" width="8" height="22" class="cold"><title>21 Nov 2026: 0 detections</title></rect><rect x="40" y="0" width="8" height="22" class="cold"><title>22 Nov 2026: 0 detections</title></rect><rect x="50" y="0" width="8" height="22" class="cold"><title>23 Nov 2026: 0 detections</title></rect><rect x="60" y="0" width="8" height="22" class="cold"><title>24 Nov 2026: 0 detections</title></rect><rect x="70" y="0" width="8" height="22" class="cold"><title>25 Nov 2026: 0 detections</title></rect><rect x="80" y="0" width="8" height="22" class="cold"><title>26 Nov 2026: 0 detections</title></rect><rect x="90" y="0" width="8" height="22" class="cold"><title>27 Nov 2026: 0 detections</title></rect><rect x="100" y="0" width="8" height="22" class="cold"><title>28 Nov 2026: 0 detections</title></rect><rect x="110" y="0" width="8" height="22" class="cold"><title>29 Nov 2026: 0 detections</title></rect><rect x="120" y="0" width="8" height="22" class="cold"><title>30 Nov 2026: 0 detections</title></rect><rect x="130" y="0" width="8" height="22" class="cold"><title>1 Dec 2026: 0 detections</title></rect><rect x="140" y="0" width="8" height="22" class="cold"><title>2 Dec 2026: 0 detections</title></rect><rect x="150" y="0" width="8" height="22" class="hot"><title>3 Dec 2026: 1 detection</title></rect><rect x="160" y="0" width="8" height="22" class="cold"><title>4 Dec 2026: 0 detections</title></rect><rect x="170" y="0" width="8" height="22" class="cold"><title>5 Dec 2026: 0 detections</title></rect><rect x="180" y="0" width="8" height="22" class="cold"><title>6 Dec 2026: 0 detections</title></rect><rect x="190" y="0" width="8" height="22" class="cold"><title>7 Dec 2026: 0 detections</title></rect><rect x="200" y="0" width="8" height="22" class="hot"><title>8 Dec 2026: 1 detection</title></rect><rect x="210" y="0" width="8" height="22" class="cold"><title>9 Dec 2026: 0 detections</title></rect><rect x="220" y="0" width="8" height="22" class="cold"><title>10 Dec 2026: 0 detections</title></rect><rect x="230" y="0" width="8" height="22" class="cold"><title>11 Dec 2026: 0 detections</title></rect><rect x="240" y="0" width="8" height="22" class="cold"><title>12 Dec 2026: 0 detections</title></rect><rect x="250" y="0" width="8" height="22" class="cold"><title>13 Dec 2026: 0 detections</title></rect><rect x="260" y="0" width="8" height="22" class="cold"><title>14 Dec 2026: 0 detections</title></rect><rect x="270" y="0" width="8" height="22" class="cold"><title>15 Dec 2026: 0 detections</title></rect><rect x="280" y="0" width="8" height="22" class="cold"><title>16 Dec 2026: 0 detections</title></rect><rect x="290" y="0" width="8" height="22" class="cold"><title>17 Dec 2026: 0 detections</title></rect></svg><div class="logn num">2<span> fire days</span></div></div>
+<div class="logrow"><div class="logname">Solous (Igando)<span>Igando</span></div><svg class="strip" viewBox="0 0 298 22" role="img" aria-label="Solous (Igando), last 30 days. Fire days: none."><rect x="0" y="0" width="8" height="22" class="cold"><title>18 Nov 2026: 0 detections</title></rect><rect x="10" y="0" width="8" height="22" class="cold"><title>19 Nov 2026: 0 detections</title></rect><rect x="20" y="0" width="8" height="22" class="cold"><title>20 Nov 2026: 0 detections</title></rect><rect x="30" y="0" width="8" height="22" class="cold"><title>21 Nov 2026: 0 detections</title></rect><rect x="40" y="0" width="8" height="22" class="cold"><title>22 Nov 2026: 0 detections</title></rect><rect x="50" y="0" width="8" height="22" class="cold"><title>23 Nov 2026: 0 detections</title></rect><rect x="60" y="0" width="8" height="22" class="cold"><title>24 Nov 2026: 0 detections</title></rect><rect x="70" y="0" width="8" height="22" class="cold"><title>25 Nov 2026: 0 detections</title></rect><rect x="80" y="0" width="8" height="22" class="cold"><title>26 Nov 2026: 0 detections</title></rect><rect x="90" y="0" width="8" height="22" class="cold"><title>27 Nov 2026: 0 detections</title></rect><rect x="100" y="0" width="8" height="22" class="cold"><title>28 Nov 2026: 0 detections</title></rect><rect x="110" y="0" width="8" height="22" class="cold"><title>29 Nov 2026: 0 detections</title></rect><rect x="120" y="0" width="8" height="22" class="cold"><title>30 Nov 2026: 0 detections</title></rect><rect x="130" y="0" width="8" height="22" class="cold"><title>1 Dec 2026: 0 detections</title></rect><rect x="140" y="0" width="8" height="22" class="cold"><title>2 Dec 2026: 0 detections</title></rect><rect x="150" y="0" width="8" height="22" class="cold"><title>3 Dec 2026: 0 detections</title></rect><rect x="160" y="0" width="8" height="22" class="cold"><title>4 Dec 2026: 0 detections</title></rect><rect x="170" y="0" width="8" height="22" class="cold"><title>5 Dec 2026: 0 detections</title></rect><rect x="180" y="0" width="8" height="22" class="cold"><title>6 Dec 2026: 0 detections</title></rect><rect x="190" y="0" width="8" height="22" class="cold"><title>7 Dec 2026: 0 detections</title></rect><rect x="200" y="0" width="8" height="22" class="cold"><title>8 Dec 2026: 0 detections</title></rect><rect x="210" y="0" width="8" height="22" class="cold"><title>9 Dec 2026: 0 detections</title></rect><rect x="220" y="0" width="8" height="22" class="cold"><title>10 Dec 2026: 0 detections</title></rect><rect x="230" y="0" width="8" height="22" class="cold"><title>11 Dec 2026: 0 detections</title></rect><rect x="240" y="0" width="8" height="22" class="cold"><title>12 Dec 2026: 0 detections</title></rect><rect x="250" y="0" width="8" height="22" class="cold"><title>13 Dec 2026: 0 detections</title></rect><rect x="260" y="0" width="8" height="22" class="cold"><title>14 Dec 2026: 0 detections</title></rect><rect x="270" y="0" width="8" height="22" class="cold"><title>15 Dec 2026: 0 detections</title></rect><rect x="280" y="0" width="8" height="22" class="cold"><title>16 Dec 2026: 0 detections</title></rect><rect x="290" y="0" width="8" height="22" class="cold"><title>17 Dec 2026: 0 detections</title></rect></svg><div class="logn num">0<span> fire days</span></div></div>
+<div class="logrow"><div class="logname">Epe<span>Epe</span></div><svg class="strip" viewBox="0 0 298 22" role="img" aria-label="Epe, last 30 days. Fire days: none."><rect x="0" y="0" width="8" height="22" class="cold"><title>18 Nov 2026: 0 detections</title></rect><rect x="10" y="0" width="8" height="22" class="cold"><title>19 Nov 2026: 0 detections</title></rect><rect x="20" y="0" width="8" height="22" class="cold"><title>20 Nov 2026: 0 detections</title></rect><rect x="30" y="0" width="8" height="22" class="cold"><title>21 Nov 2026: 0 detections</title></rect><rect x="40" y="0" width="8" height="22" class="cold"><title>22 Nov 2026: 0 detections</title></rect><rect x="50" y="0" width="8" height="22" class="cold"><title>23 Nov 2026: 0 detections</title></rect><rect x="60" y="0" width="8" height="22" class="cold"><title>24 Nov 2026: 0 detections</title></rect><rect x="70" y="0" width="8" height="22" class="cold"><title>25 Nov 2026: 0 detections</title></rect><rect x="80" y="0" width="8" height="22" class="cold"><title>26 Nov 2026: 0 detections</title></rect><rect x="90" y="0" width="8" height="22" class="cold"><title>27 Nov 2026: 0 detections</title></rect><rect x="100" y="0" width="8" height="22" class="cold"><title>28 Nov 2026: 0 detections</title></rect><rect x="110" y="0" width="8" height="22" class="cold"><title>29 Nov 2026: 0 detections</title></rect><rect x="120" y="0" width="8" height="22" class="cold"><title>30 Nov 2026: 0 detections</title></rect><rect x="130" y="0" width="8" height="22" class="cold"><title>1 Dec 2026: 0 detections</title></rect><rect x="140" y="0" width="8" height="22" class="cold"><title>2 Dec 2026: 0 detections</title></rect><rect x="150" y="0" width="8" height="22" class="cold"><title>3 Dec 2026: 0 detections</title></rect><rect x="160" y="0" width="8" height="22" class="cold"><title>4 Dec 2026: 0 detections</title></rect><rect x="170" y="0" width="8" height="22" class="cold"><title>5 Dec 2026: 0 detections</title></rect><rect x="180" y="0" width="8" height="22" class="cold"><title>6 Dec 2026: 0 detections</title></rect><rect x="190" y="0" width="8" height="22" class="cold"><title>7 Dec 2026: 0 detections</title></rect><rect x="200" y="0" width="8" height="22" class="cold"><title>8 Dec 2026: 0 detections</title></rect><rect x="210" y="0" width="8" height="22" class="cold"><title>9 Dec 2026: 0 detections</title></rect><rect x="220" y="0" width="8" height="22" class="cold"><title>10 Dec 2026: 0 detections</title></rect><rect x="230" y="0" width="8" height="22" class="cold"><title>11 Dec 2026: 0 detections</title></rect><rect x="240" y="0" width="8" height="22" class="cold"><title>12 Dec 2026: 0 detections</title></rect><rect x="250" y="0" width="8" height="22" class="cold"><title>13 Dec 2026: 0 detections</title></rect><rect x="260" y="0" width="8" height="22" class="cold"><title>14 Dec 2026: 0 detections</title></rect><rect x="270" y="0" width="8" height="22" class="cold"><title>15 Dec 2026: 0 detections</title></rect><rect x="280" y="0" width="8" height="22" class="cold"><title>16 Dec 2026: 0 detections</title></rect><rect x="290" y="0" width="8" height="22" class="cold"><title>17 Dec 2026: 0 detections</title></rect></svg><div class="logn num">0<span> fire days</span></div></div>
+<div class="logrow muted"><div class="logname">Badagry<span>Badagry</span></div><div class="logplan">Not monitored yet</div><div class="logn num">—</div></div>
+<div class="logrow muted"><div class="logname">Owuelepe<span>Ikorodu</span></div><div class="logplan">Not monitored yet</div><div class="logn num">—</div></div><div class="logaxis num"><span>18 Nov 2026</span><span>17 Dec 2026</span></div>
+  </div>
+ </section>
+
+ <section aria-labelledby="det-h" id="detections">
+  <h2 id="det-h">Detections</h2>
+  <div class="scroll">
+  <table class="data sortable">
+   <caption class="sr">Satellite heat detections inside monitored sites, newest first</caption>
+   <thead><tr>
+    <th scope="col" data-type="text">Date / time (WAT)</th><th scope="col" data-type="text">Site</th><th scope="col" data-type="text">Satellite</th><th scope="col" data-type="text">Confidence</th><th scope="col" data-type="num" class="r">Intensity, FRP (MW)</th>
+   </tr></thead>
+   <tbody>
+<tr><td class="num" data-sort="2026-12-08T01:32:00+00:00">8 Dec 2026, 02:32</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="0.97">1.0</td></tr>
+<tr><td class="num" data-sort="2026-12-03T01:26:00+00:00">3 Dec 2026, 02:26</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="1.08">1.1</td></tr>
+<tr><td class="num" data-sort="2026-04-15T13:15:00+00:00">15 Apr 2026, 14:15</td><td>Epe</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="1.61">1.6</td></tr>
+<tr><td class="num" data-sort="2026-03-30T12:54:00+00:00">30 Mar 2026, 13:54</td><td>Solous (Igando)</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="1.55">1.6</td></tr>
+<tr><td class="num" data-sort="2026-02-05T13:08:00+00:00">5 Feb 2026, 14:08</td><td>Epe</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="1.63">1.6</td></tr>
+<tr><td class="num" data-sort="2026-01-24T13:12:00+00:00">24 Jan 2026, 14:12</td><td>Epe</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="6.74">6.7</td></tr>
+<tr><td class="num" data-sort="2025-12-20T01:23:00+00:00">20 Dec 2025, 02:23</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="0.84">0.8</td></tr>
+<tr><td class="num" data-sort="2025-01-30T13:38:00+00:00">30 Jan 2025, 14:38</td><td>Epe</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="3.26">3.3</td></tr>
+<tr><td class="num" data-sort="2024-04-02T13:19:00+00:00">2 Apr 2024, 14:19</td><td>Epe</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="8.47">8.5</td></tr>
+<tr><td class="num" data-sort="2024-03-17T13:19:00+00:00">17 Mar 2024, 14:19</td><td>Epe</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="4.06">4.1</td></tr>
+<tr><td class="num" data-sort="2024-02-19T13:25:00+00:00">19 Feb 2024, 14:25</td><td>Epe</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="2.39">2.4</td></tr>
+<tr><td class="num" data-sort="2024-02-04T13:06:00+00:00">4 Feb 2024, 14:06</td><td>Epe</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="16.65">16.6</td></tr>
+<tr><td class="num" data-sort="2024-01-16T13:12:00+00:00">16 Jan 2024, 14:12</td><td>Epe</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="1.97">2.0</td></tr>
+<tr><td class="num" data-sort="2024-01-10T13:25:00+00:00">10 Jan 2024, 14:25</td><td>Epe</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="7.93">7.9</td></tr>
+<tr><td class="num" data-sort="2023-12-23T01:18:00+00:00">23 Dec 2023, 02:18</td><td>Solous (Igando)</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="2.65">2.6</td></tr>
+<tr><td class="num" data-sort="2023-04-06T01:12:00+00:00">6 Apr 2023, 02:12</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="0.53">0.5</td></tr>
+<tr><td class="num" data-sort="2023-02-25T13:06:00+00:00">25 Feb 2023, 14:06</td><td>Epe</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="11.08">11.1</td></tr>
+<tr><td class="num" data-sort="2023-02-14T13:12:00+00:00">14 Feb 2023, 14:12</td><td>Epe</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="5.22">5.2</td></tr>
+<tr><td class="num" data-sort="2023-01-16T01:12:00+00:00">16 Jan 2023, 02:12</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="0.76">0.8</td></tr>
+<tr><td class="num" data-sort="2023-01-01T13:37:00+00:00">1 Jan 2023, 14:37</td><td>Epe</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="2.66">2.7</td></tr>
+<tr><td class="num" data-sort="2022-12-31T01:11:00+00:00">31 Dec 2022, 02:11</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="1.11">1.1</td></tr>
+<tr><td class="num" data-sort="2022-12-25T01:24:00+00:00">25 Dec 2022, 02:24</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="0.8">0.8</td></tr>
+<tr><td class="num" data-sort="2022-12-16T00:52:00+00:00">16 Dec 2022, 01:52</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="1.4">1.4</td></tr>
+<tr><td class="num" data-sort="2022-12-16T00:52:00+00:00">16 Dec 2022, 01:52</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="1.96">2.0</td></tr>
+<tr><td class="num" data-sort="2022-12-16T00:52:00+00:00">16 Dec 2022, 01:52</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="0.31">0.3</td></tr>
+<tr><td class="num" data-sort="2022-12-05T00:59:00+00:00">5 Dec 2022, 01:59</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="0.73">0.7</td></tr>
+<tr><td class="num" data-sort="2022-11-23T01:24:00+00:00">23 Nov 2022, 02:24</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="1.52">1.5</td></tr>
+<tr><td class="num" data-sort="2022-10-27T01:30:00+00:00">27 Oct 2022, 02:30</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="1.63">1.6</td></tr>
+<tr><td class="num" data-sort="2022-10-22T01:24:00+00:00">22 Oct 2022, 02:24</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="0.59">0.6</td></tr>
+<tr><td class="num" data-sort="2022-10-19T01:31:00+00:00">19 Oct 2022, 02:31</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="1.03">1.0</td></tr>
+<tr><td class="num" data-sort="2022-08-24T01:30:00+00:00">24 Aug 2022, 02:30</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="0.94">0.9</td></tr>
+<tr><td class="num" data-sort="2022-08-21T01:37:00+00:00">21 Aug 2022, 02:37</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="1.83">1.8</td></tr>
+<tr><td class="num" data-sort="2022-08-12T01:06:00+00:00">12 Aug 2022, 02:06</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="0.64">0.6</td></tr>
+<tr><td class="num" data-sort="2022-08-08T01:30:00+00:00">8 Aug 2022, 02:30</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="0.55">0.6</td></tr>
+<tr><td class="num" data-sort="2022-02-19T13:12:00+00:00">19 Feb 2022, 14:12</td><td>Epe</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="2.09">2.1</td></tr>
+<tr><td class="num" data-sort="2022-02-14T01:11:00+00:00">14 Feb 2022, 02:11</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="1.1">1.1</td></tr>
+<tr><td class="num" data-sort="2022-02-14T01:11:00+00:00">14 Feb 2022, 02:11</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="0.96">1.0</td></tr>
+<tr><td class="num" data-sort="2022-02-13T01:30:00+00:00">13 Feb 2022, 02:30</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="2.44">2.4</td></tr>
+<tr><td class="num" data-sort="2022-02-01T01:05:00+00:00">1 Feb 2022, 02:05</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="0.56">0.6</td></tr>
+<tr><td class="num" data-sort="2022-01-11T01:00:00+00:00">11 Jan 2022, 02:00</td><td>Olusosun</td><td>VIIRS</td><td>Nominal</td><td class="num r" data-sort="0.72">0.7</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <p class="fine">Showing the latest 40 of 110 records. Full list: <a href="fires.csv" download>fires.csv</a>.</p>
+ </section>
+
+ <section aria-labelledby="yr-h">
+  <h2 id="yr-h">Fire days per year</h2>
+  <table class="data"><thead><tr><th scope="col">Year</th><th scope="col" class="r">Olusosun</th><th scope="col" class="r">Solous (Igando)</th><th scope="col" class="r">Epe</th></tr></thead><tbody><tr><th scope="row" class="num">2026</th><td class="num r"><span class="bar" style="width:8px"></span>2</td><td class="num r"><span class="bar" style="width:4px"></span>1</td><td class="num r"><span class="bar" style="width:12px"></span>3</td></tr><tr><th scope="row" class="num">2025</th><td class="num r"><span class="bar" style="width:4px"></span>1</td><td class="num r"><span class="bar" style="width:0px"></span>0</td><td class="num r"><span class="bar" style="width:4px"></span>1</td></tr><tr><th scope="row" class="num">2024</th><td class="num r"><span class="bar" style="width:0px"></span>0</td><td class="num r"><span class="bar" style="width:0px"></span>0</td><td class="num r"><span class="bar" style="width:23px"></span>6</td></tr><tr><th scope="row" class="num">2023</th><td class="num r"><span class="bar" style="width:8px"></span>2</td><td class="num r"><span class="bar" style="width:4px"></span>1</td><td class="num r"><span class="bar" style="width:12px"></span>3</td></tr><tr><th scope="row" class="num">2022</th><td class="num r"><span class="bar" style="width:70px"></span>18</td><td class="num r"><span class="bar" style="width:0px"></span>0</td><td class="num r"><span class="bar" style="width:4px"></span>1</td></tr><tr><th scope="row" class="num">2021</th><td class="num r"><span class="bar" style="width:27px"></span>7</td><td class="num r"><span class="bar" style="width:0px"></span>0</td><td class="num r"><span class="bar" style="width:27px"></span>7</td></tr><tr><th scope="row" class="num">2020</th><td class="num r"><span class="bar" style="width:27px"></span>7</td><td class="num r"><span class="bar" style="width:0px"></span>0</td><td class="num r"><span class="bar" style="width:23px"></span>6</td></tr><tr><th scope="row" class="num">2019</th><td class="num r"><span class="bar" style="width:0px"></span>0</td><td class="num r"><span class="bar" style="width:0px"></span>0</td><td class="num r"><span class="bar" style="width:8px"></span>2</td></tr><tr><th scope="row" class="num">2018</th><td class="num r"><span class="bar" style="width:12px"></span>3</td><td class="num r"><span class="bar" style="width:0px"></span>0</td><td class="num r"><span class="bar" style="width:8px"></span>2</td></tr><tr><th scope="row" class="num">2017</th><td class="num r"><span class="bar" style="width:16px"></span>4</td><td class="num r"><span class="bar" style="width:0px"></span>0</td><td class="num r"><span class="bar" style="width:4px"></span>1</td></tr><tr><th scope="row" class="num">2016</th><td class="num r"><span class="bar" style="width:0px"></span>0</td><td class="num r"><span class="bar" style="width:0px"></span>0</td><td class="num r"><span class="bar" style="width:16px"></span>4</td></tr><tr><th scope="row" class="num">2015</th><td class="num r"><span class="bar" style="width:8px"></span>2</td><td class="num r"><span class="bar" style="width:8px"></span>2</td><td class="num r"><span class="bar" style="width:4px"></span>1</td></tr></tbody></table>
+  <p class="fine"></p>
+ </section>
+
+ <section aria-labelledby="m-h" class="method">
+  <h2 id="m-h">Methodology &amp; caveats</h2>
   <ul>
-   <li>NASA's VIIRS satellites report heat spots about 375 m wide. This site checks them every 3 hours.</li>
-   <li>A spot counts only if it falls inside a dumpsite circle plus a small margin, and its confidence is not "low".</li>
-   <li><b>It misses</b> fires burning underground and fires hidden by cloud, so a zero does not prove a dump is safe.</li>
-   <li>A hot roof or industrial flare next to a dump can cause a false alarm.</li>
-   <li>Site circles are approximate. Detections from the two satellites are merged by day, so each day counts once.</li>
+   <li><b>Source.</b> Thermal detections from the VIIRS instruments on the Suomi NPP, NOAA-20 and NOAA-21 satellites, via NASA FIRMS. Each detection is a pixel of about 375 m. Live data is checked every three hours; history comes from NASA's archive.</li>
+   <li><b>Matching.</b> A detection counts if its centre falls inside a site boundary plus a 450 m buffer. Low-confidence detections are dropped.</li>
+   <li><b>Boundaries.</b> Taken from OpenStreetMap where a matching landfill polygon exists. Otherwise an approximate circle centred on where satellite heat clusters. The register above says which. Neither is an official survey.</li>
+   <li><b>Undercount.</b> A satellite passes a few times a day. It cannot see fires under cloud or smoke haze, or burning below the surface. A count here is a minimum.</li>
+   <li><b>False alarms.</b> Industrial flares, incinerators and hot metal roofs near a site can trigger a detection.</li>
+   <li><b>Fire day.</b> One calendar day (WAT) with at least one detection. Satellites are merged, so a fire seen by two passes counts once.</li>
+   <li><b>Solous.</b> Solous II and III are not separated. One boundary covers the Igando site.</li>
   </ul>
- </div>
-</div></section>
+ </section>
+</main>
 
-<footer><div class="wrap">
- Fire data: NASA FIRMS (VIIRS). Map: © OpenStreetMap contributors. The approach is inspired by Bakoteh Fire Watch in The Gambia. Code: <a href="https://github.com/edwagge/lagos-dumpsite-fire-tracker">GitHub</a>.
+<footer class="foot"><div class="page">
+ <p>Fire data: NASA FIRMS (VIIRS), public domain. Map: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, © <a href="https://carto.com/attributions">CARTO</a>. Approach inspired by Bakoteh Fire Watch (The Gambia). Fonts: Newsreader, IBM Plex (SIL OFL). <a href="https://github.com/edwagge/lagos-dumpsite-fire-tracker">Source code</a>.</p>
 </div></footer>
 
 <script src="vendor/leaflet/leaflet.js"></script>
-<script>
-const DAY=864e5, today=new Date().toISOString().slice(0,10);
-const dkey=t=>new Date(t).toISOString().slice(0,10);
-const get=u=>fetch(u).then(r=>r.ok?r.json():null).catch(()=>null);
-const fmtDate=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
-const fmtTime=t=>t.padStart(4,'0').replace(/(\d\d)(\d\d)/,'$1:$2');
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-Promise.all([get('sites.json'),get('fires.json'),get('status.json')]).then(([sites,fires,status])=>{
- sites=sites||[];fires=fires||[];
- const days=[...Array(30)].map((_,i)=>dkey(Date.now()-(29-i)*DAY));
- const inWin=fires.filter(f=>f.date>=days[0]);
- document.getElementById('total').textContent=inWin.length;
-
- const active=[...new Set(inWin.map(f=>f.site))];
- document.getElementById('headline').textContent = inWin.length===0
-  ? 'No satellite-detected fire on a monitored Lagos dumpsite in the last 30 days.'
-  : `Satellite heat spots detected on ${active.length} of ${sites.length} monitored Lagos dumpsites: ${active.join(', ')}.`;
-
- const since=status&&status.tracking_since;
- let meta=[];
- if(status&&status.updated)meta.push('Last checked '+new Date(status.updated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}));
- if(since)meta.push((status.history_from?'Records from ':'Tracking since ')+fmtDate(since));
- document.getElementById('meta').textContent=meta.join(' · ');
- if(since&&since>days[0]&&!(status&&status.history_from)){const n=document.getElementById('note');n.hidden=false;
-  n.textContent='Tracking only began on '+fmtDate(since)+', so this count covers days since then, not a full 30.';}
-
- // map
- const map=L.map('map',{scrollWheelZoom:false}).setView([6.58,3.6],10);
- L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
- const grp=[];
- sites.forEach(s=>{const c=L.circle([s.lat,s.lon],{radius:s.radius_m,color:'#2f5d50',weight:2,fillOpacity:.15}).addTo(map)
-  .bindTooltip(s.name,{permanent:true,direction:'top',offset:[0,-4]});grp.push(c);
-  L.circleMarker([s.lat,s.lon],{radius:15,color:'#2f5d50',weight:2,fill:false}).addTo(map);});
- fires.forEach(f=>L.circleMarker([f.lat,f.lon],{radius:6,color:'#7a1f04',weight:1,fillColor:'#b8330a',fillOpacity:.85}).addTo(map)
-  .bindPopup(`<b>${esc(f.site)}</b><br>${fmtDate(f.date)}, ${fmtTime(f.time)} UTC<br>Heat strength ${f.frp} MW`));
- if(grp.length)map.fitBounds(L.featureGroup(grp).getBounds().pad(.25));
-
- // site cards
- const month=today.slice(0,7);
- document.getElementById('sites').innerHTML=sites.map(s=>{
-  const mine=fires.filter(f=>f.site===s.name);
-  const per=days.map(d=>mine.filter(f=>f.date===d).length), max=Math.max(1,...per);
-  const bars=per.map((n,i)=>{const h=n?Math.max(6,n/max*50):2;
-   return `<rect x="${i*10+1}" y="${54-h}" width="7" height="${h}" rx="1" fill="${n?'#b8330a':'#ddd6c6'}"/>`}).join('');
-  const last=mine.length?mine.map(f=>f.date).sort().pop():null;
-  return `<div class="site"><h3>${esc(s.name)}</h3>
-   <div class="nums"><div><b>${new Set(mine.filter(f=>f.date.startsWith(month)).map(f=>f.date)).size}</b><span>fire days this month</span></div>
-   <div><b>${new Set(mine.map(f=>f.date)).size}</b><span>fire days on record</span></div></div>
-   <svg class="bars" viewBox="0 0 300 54" preserveAspectRatio="none" role="img" aria-label="Daily detections, last 30 days">${bars}</svg>
-   <div class="axis"><span>30 days ago</span><span>${last?'Last: '+fmtDate(last):'No fire recorded'}</span></div></div>`}).join('');
-
-
- // years
- const hf=(status&&status.history_from)||since;
- const y0=hf?+hf.slice(0,4):new Date().getUTCFullYear(), y1=new Date().getUTCFullYear();
- const yrs=[];for(let y=y0;y<=y1;y++)yrs.push(y);
- document.getElementById('histsub').textContent='Number of different days each year when a satellite saw heat on the dumpsite'+(hf?', from '+fmtDate(hf)+' to today':'')+'. Early records come from NASA\'s archive.';
- document.getElementById('years').innerHTML=sites.map(s=>{
-  const mine=fires.filter(f=>f.site===s.name);
-  const per=yrs.map(y=>new Set(mine.filter(f=>f.date.startsWith(y)).map(f=>f.date)).size), max=Math.max(1,...per);
-  const w=300/yrs.length;
-  const bars=per.map((n,i)=>{const h=n?Math.max(6,n/max*44):2;
-   return `<rect x="${i*w+2}" y="${54-h}" width="${w-4}" height="${h}" rx="1" fill="${n?'#2f5d50':'#ddd6c6'}"/>`+(n?`<text x="${i*w+w/2}" y="${50-h}" text-anchor="middle" font-size="9" fill="#1c1a17">${n}</text>`:'')}).join('');
-  return `<div class="site"><h3>${esc(s.name)}</h3>
-   <svg class="bars" style="height:auto" viewBox="0 0 300 54" role="img" aria-label="Fire days per year">${bars}</svg>
-   <div class="axis"><span>${yrs[0]}</span><span>${yrs[yrs.length-1]}</span></div></div>`}).join('');
-
- // recent
- const rec=[...fires].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,10);
- document.getElementById('recent').innerHTML=rec.length
-  ?`<table><tr><th>Dumpsite</th><th>Date</th><th>Time (UTC)</th><th>Heat</th></tr>${rec.map(f=>`<tr><td>${esc(f.site)}</td><td>${fmtDate(f.date)}</td><td>${fmtTime(f.time)}</td><td>${f.frp} MW</td></tr>`).join('')}</table>`
-  :'<p class="empty">Nothing detected yet. This list fills in automatically when the satellite sees a fire on a dumpsite.</p>';
-});
-</script>
+<script src="app.js"></script>
 </body>
 </html>
