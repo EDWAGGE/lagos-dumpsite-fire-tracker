@@ -1,5 +1,5 @@
 [
- {"name":"Olusosun","lat":6.5945,"lon":3.3780,"radius_m":900},
- {"name":"Solous (Igando)","lat":6.5560,"lon":3.2370,"radius_m":900},
- {"name":"Epe","lat":6.5900,"lon":3.9800,"radius_m":900}
+ {"name":"Olusosun","lat":6.5805,"lon":3.3745,"radius_m":1000},
+ {"name":"Solous (Igando)","lat":6.5625,"lon":3.2535,"radius_m":800},
+ {"name":"Epe","lat":6.6040,"lon":3.9770,"radius_m":800}
 ]

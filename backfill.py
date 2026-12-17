@@ -9,7 +9,7 @@ SOURCES = [("VIIRS_SNPP_SP", dt.date(2015, 1, 1)), ("VIIRS_NOAA20_SP", dt.date(2
            ("VIIRS_NOAA20_NRT", dt.date.today() - dt.timedelta(days=120)),
            ("VIIRS_NOAA21_NRT", dt.date.today() - dt.timedelta(days=120))]
 sites = json.load(open(os.path.join(HERE, "sites.json")))
-history = json.load(open(OUT)) if os.path.exists(OUT) else []
+history = [h for h in (json.load(open(OUT)) if os.path.exists(OUT) else []) if not h.get("historical")]
 seen = {h["id"] for h in history}
 diag = {s["name"]: {} for s in sites}
 failed = []
@@ -18,11 +18,11 @@ for source, start in SOURCES:
     while d <= dt.date.today():
         url = f"https://firms.modaps.eosdis.nasa.gov/api/area/csv/{KEY}/{source}/{BOX}/5/{d}"
         text = None
-        for attempt in range(3):
+        for attempt in range(5):
             try:
-                text = urllib.request.urlopen(url, timeout=90).read().decode(); break
+                text = urllib.request.urlopen(url, timeout=120).read().decode(); break
             except Exception as e:
-                time.sleep(3)
+                time.sleep(8)
         if text is None or not text.startswith("latitude"):
             failed.append((source, str(d), (text or "no response")[:80]))
         else:

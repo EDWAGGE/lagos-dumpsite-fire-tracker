@@ -89,6 +89,12 @@ footer a{color:inherit}
 </div></section>
 
 <section><div class="wrap">
+ <h2>Years of history</h2>
+ <p class="sub" id="histsub"></p>
+ <div class="sites" id="years"></div>
+</div></section>
+
+<section><div class="wrap">
  <h2>Latest detections</h2>
  <div id="recent"></div>
 </div></section>
@@ -106,7 +112,7 @@ footer a{color:inherit}
    <li>A spot counts only if it falls inside a dumpsite circle plus a small margin, and its confidence is not "low".</li>
    <li><b>It misses</b> fires burning underground and fires hidden by cloud, so a zero does not prove a dump is safe.</li>
    <li>A hot roof or industrial flare next to a dump can cause a false alarm.</li>
-   <li>Site circles are approximate. Counts start on the tracking date shown above.</li>
+   <li>Site circles are approximate. Detections from the two satellites are merged by day, so each day counts once.</li>
   </ul>
  </div>
 </div></section>
@@ -140,7 +146,7 @@ Promise.all([get('sites.json'),get('fires.json'),get('status.json')]).then(([sit
  if(status&&status.updated)meta.push('Last checked '+new Date(status.updated).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}));
  if(since)meta.push('Tracking since '+fmtDate(since));
  document.getElementById('meta').textContent=meta.join(' · ');
- if(since&&since>days[0]){const n=document.getElementById('note');n.hidden=false;
+ if(since&&since>days[0]&&!(status&&status.history_from)){const n=document.getElementById('note');n.hidden=false;
   n.textContent='Tracking only began on '+fmtDate(since)+', so this count covers days since then, not a full 30.';}
 
  // map
@@ -163,10 +169,26 @@ Promise.all([get('sites.json'),get('fires.json'),get('status.json')]).then(([sit
    return `<rect x="${i*10+1}" y="${54-h}" width="7" height="${h}" rx="1" fill="${n?'#b8330a':'#ddd6c6'}"/>`}).join('');
   const last=mine.length?mine.map(f=>f.date).sort().pop():null;
   return `<div class="site"><h3>${esc(s.name)}</h3>
-   <div class="nums"><div><b>${mine.filter(f=>f.date.startsWith(month)).length}</b><span>this month</span></div>
-   <div><b>${mine.length}</b><span>all time</span></div></div>
+   <div class="nums"><div><b>${new Set(mine.filter(f=>f.date.startsWith(month)).map(f=>f.date)).size}</b><span>fire days this month</span></div>
+   <div><b>${new Set(mine.map(f=>f.date)).size}</b><span>fire days on record</span></div></div>
    <svg class="bars" viewBox="0 0 300 54" preserveAspectRatio="none" role="img" aria-label="Daily detections, last 30 days">${bars}</svg>
    <div class="axis"><span>30 days ago</span><span>${last?'Last: '+fmtDate(last):'No fire recorded'}</span></div></div>`}).join('');
+
+
+ // years
+ const hf=(status&&status.history_from)||since;
+ const y0=hf?+hf.slice(0,4):new Date().getUTCFullYear(), y1=new Date().getUTCFullYear();
+ const yrs=[];for(let y=y0;y<=y1;y++)yrs.push(y);
+ document.getElementById('histsub').textContent='Number of different days each year when a satellite saw heat on the dumpsite'+(hf?', from '+fmtDate(hf)+' to today':'')+'. Early records come from NASA\'s archive.';
+ document.getElementById('years').innerHTML=sites.map(s=>{
+  const mine=fires.filter(f=>f.site===s.name);
+  const per=yrs.map(y=>new Set(mine.filter(f=>f.date.startsWith(y)).map(f=>f.date)).size), max=Math.max(1,...per);
+  const w=300/yrs.length;
+  const bars=per.map((n,i)=>{const h=n?Math.max(6,n/max*44):2;
+   return `<rect x="${i*w+2}" y="${54-h}" width="${w-4}" height="${h}" rx="1" fill="${n?'#2f5d50':'#ddd6c6'}"/>`+(n?`<text x="${i*w+w/2}" y="${50-h}" text-anchor="middle" font-size="9" fill="#1c1a17">${n}</text>`:'')}).join('');
+  return `<div class="site"><h3>${esc(s.name)}</h3>
+   <svg class="bars" style="height:auto" viewBox="0 0 300 54" role="img" aria-label="Fire days per year">${bars}</svg>
+   <div class="axis"><span>${yrs[0]}</span><span>${yrs[yrs.length-1]}</span></div></div>`}).join('');
 
  // recent
  const rec=[...fires].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,10);
