@@ -58,7 +58,13 @@ def main():
         fwd, inv = metres_frame(s["lat"], s["lon"])
         best, source = None, None
         cands = []
-        for el in overpass(s["lat"], s["lon"]):
+        els = []
+        if s.get("osm_id"):                       # pinned OSM polygon: cheap, exact query
+            t, i = s["osm_id"].split("/")
+            els = overpass(0, 0, f'[out:json][timeout:60];{t}({i});out geom tags;')
+        if not els:
+            els = overpass(s["lat"], s["lon"])
+        for el in els:
             for r in rings(el):
                 p = Polygon(r)
                 if not p.is_valid: p = p.buffer(0)

@@ -1,6 +1,6 @@
 [
- {"id": "olusosun", "name": "Olusosun", "area": "Ojota", "lat": 6.5805, "lon": 3.3745, "radius_m": 1000, "monitoring": "active", "osm_name": ["Olusosun", "Olushosun"]},
- {"id": "solous", "name": "Solous (Igando)", "area": "Igando", "lat": 6.5625, "lon": 3.2535, "radius_m": 800, "monitoring": "active", "osm_name": ["Solous"], "note": "Solous II and III are not yet separated."},
+ {"id": "olusosun", "name": "Olusosun", "area": "Ojota", "lat": 6.5805, "lon": 3.3745, "radius_m": 1000, "monitoring": "active", "osm_name": ["Olusosun", "Olushosun"], "osm_id": "way/591626786"},
+ {"id": "solous", "name": "Solous (Igando)", "area": "Igando", "lat": 6.5625, "lon": 3.2535, "radius_m": 800, "monitoring": "active", "osm_name": ["Solous"], "note": "Solous II and III are not yet separated.", "osm_id": "way/705802151"},
  {"id": "epe", "name": "Epe", "area": "Epe", "lat": 6.604, "lon": 3.977, "radius_m": 800, "monitoring": "active", "osm_name": ["Epe"]},
  {"id": "badagry", "name": "Badagry", "area": "Badagry", "monitoring": "planned"},
  {"id": "owuelepe", "name": "Owuelepe", "area": "Ikorodu", "monitoring": "planned"}
