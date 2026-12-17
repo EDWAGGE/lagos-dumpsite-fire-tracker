@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lagos Dumpsite Fire Tracker</title>
-<meta name="description" content="Satellite-detected heat on Lagos dumpsites, from NASA VIIRS data. Updated every three hours.">
+<meta name="description" content="{{SUMMARY}}">
+<link rel="canonical" href="https://edwagge.github.io/lagos-dumpsite-fire-tracker/">
+<meta property="og:title" content="Lagos Dumpsite Fire Tracker">
+<meta property="og:description" content="{{SUMMARY}}">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{{JSONLD}}</script>
 <link rel="preload" href="fonts/newsreader-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="style.css">
@@ -48,13 +53,13 @@
   <div class="scroll">
   <table class="data" id="register">
    <caption class="sr">Site register</caption>
-   <thead><tr><th scope="col">Site</th><th scope="col">Area</th><th scope="col">Monitoring</th><th scope="col">Boundary source</th><th scope="col">Operating status</th><th scope="col" class="r">Fire days, 30 d</th><th scope="col" class="r">On record</th></tr></thead>
+   <thead><tr><th scope="col">Site</th><th scope="col">Area</th><th scope="col">Monitoring</th><th scope="col">Centre (lat, lon)</th><th scope="col">Boundary source</th><th scope="col">Operating status</th><th scope="col" class="r">Fire days, 30 d</th><th scope="col" class="r">On record</th></tr></thead>
    <tbody>
 {{SITES_TABLE}}
    </tbody>
   </table>
   </div>
-  <p class="fine">Operating status (open, closed, under rehabilitation, with dates) is shown only when it can be sourced. None has been verified yet. Planned sites are listed but not monitored until a boundary is verified.</p>
+  <p class="fine">Operating status (open, closed, under rehabilitation, with dates) is shown only when it can be sourced. None has been verified yet. Planned sites are listed but not monitored until a boundary is verified. Boundaries as GeoJSON: <a href="sites.geojson">sites.geojson</a>. All detections: <a href="fires.csv">fires.csv</a>.</p>
  </section>
 
  <section aria-labelledby="log-h">

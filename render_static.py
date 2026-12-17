@@ -14,6 +14,15 @@ fires = load(D("fires.json"), []); status = load(D("status.json"), {})
 cfg = load(os.path.join(HERE, "sites_config.json"), [])
 geo = load(D("sites.geojson"), {"features": []})
 src = {f["properties"]["id"]: f["properties"]["boundary_source"] for f in geo["features"] if f["properties"]["kind"] != "planned"}
+centre = {}
+for f in geo["features"]:
+    if f["properties"]["kind"] == "boundary" and f["geometry"]:
+        ring = f["geometry"]["coordinates"][0] if f["geometry"]["type"] == "Polygon" else f["geometry"]["coordinates"][0][0]
+        centre[f["properties"]["id"]] = (sum(p[1] for p in ring) / len(ring), sum(p[0] for p in ring) / len(ring))
+def cstr(i):
+    if i not in centre: return "—"
+    la, lo = centre[i]
+    return f'<a href="https://www.openstreetmap.org/?mlat={la:.4f}&amp;mlon={lo:.4f}#map=16/{la:.4f}/{lo:.4f}">{la:.4f}, {lo:.4f}</a>'
 
 for f in fires:
     t = dt.datetime.strptime(f["date"] + f["time"].zfill(4), "%Y-%m-%d%H%M").replace(tzinfo=UTC)
@@ -61,9 +70,9 @@ rows = []
 for c in cfg:
     if c["monitoring"] == "active":
         v = by[c["name"]]
-        rows.append(f'<tr><th scope="row">{e(c["name"])}</th><td>{e(c.get("area",""))}</td><td>Active</td><td>{e(src.get(c["id"],"—"))}</td><td>Not verified</td><td class="num r">{len(v["d30"])}</td><td class="num r">{v["rec"]}</td></tr>')
+        rows.append(f'<tr><th scope="row">{e(c["name"])}</th><td>{e(c.get("area",""))}</td><td>Active</td><td class="num">{cstr(c["id"])}</td><td>{e(src.get(c["id"],"—"))}</td><td>Not verified</td><td class="num r">{len(v["d30"])}</td><td class="num r">{v["rec"]}</td></tr>')
     else:
-        rows.append(f'<tr><th scope="row">{e(c["name"])}</th><td>{e(c.get("area",""))}</td><td>Planned</td><td>No boundary yet</td><td>Not verified</td><td class="num r">—</td><td class="num r">—</td></tr>')
+        rows.append(f'<tr><th scope="row">{e(c["name"])}</th><td>{e(c.get("area",""))}</td><td>Planned</td><td class="num">—</td><td>No boundary yet</td><td>Not verified</td><td class="num r">—</td><td class="num r">—</td></tr>')
 sites_table = "\n".join(rows)
 
 def strip(name):
@@ -102,10 +111,18 @@ for y in yrs:
 years = f'<table class="data"><thead><tr><th scope="col">Year</th>{head}</tr></thead><tbody>{"".join(yr)}</tbody></table>'
 gap = f"{failed} five-day download windows failed during the archive load, so some days are missing." if failed else ""
 
+URL = "https://edwagge.github.io/lagos-dumpsite-fire-tracker/"
+ld = json.dumps({"@context": "https://schema.org", "@type": "Dataset", "name": "Lagos Dumpsite Fire Tracker",
+    "description": f"{headline}. Satellite (NASA FIRMS VIIRS) heat detections inside monitored Lagos dumpsite boundaries, {dstr(hist_from)} to {dstr(today)}.",
+    "url": URL, "dateModified": now.isoformat(timespec="minutes"), "spatialCoverage": "Lagos, Nigeria",
+    "temporalCoverage": f"{hist_from.isoformat()}/{today.isoformat()}", "isBasedOn": "https://firms.modaps.eosdis.nasa.gov/",
+    "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": URL + "fires.csv"},
+                     {"@type": "DataDownload", "encodingFormat": "application/geo+json", "contentUrl": URL + "sites.geojson"}]})
+summary = e(f"{headline}. Fire days on record since {dstr(hist_from)}: " + ", ".join(f"{k} {v['rec']}" for k, v in by.items()) + ".")
 tpl = open(os.path.join(HERE, "templates", "index.template.html")).read()
 for k, v in {"ASOF": asof, "HEADLINE": e(headline), "DECK": e(deck), "KEYFIGS": keyfigs, "SITES_TABLE": sites_table,
              "ACTIVITY": activity, "DETECTIONS": detections, "MORE": more, "YEARS": years, "GAP": e(gap),
-             "FROM": dstr(hist_from)}.items():
+             "FROM": dstr(hist_from), "JSONLD": ld.replace("</", "<\\/"), "SUMMARY": summary}.items():
     tpl = tpl.replace("{{" + k + "}}", v)
 open(D("index.html"), "w").write(tpl)
 

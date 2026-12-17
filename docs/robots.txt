@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://edwagge.github.io/lagos-dumpsite-fire-tracker/sitemap.xml

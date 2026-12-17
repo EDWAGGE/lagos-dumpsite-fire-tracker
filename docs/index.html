@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lagos Dumpsite Fire Tracker</title>
-<meta name="description" content="Satellite-detected heat on Lagos dumpsites, from NASA VIIRS data. Updated every three hours.">
+<meta name="description" content="No satellite heat detected on the 3 monitored Lagos dumpsites in the last 30 days. Fire days on record since 1 Jan 2015: Olusosun 11, Solous (Igando) 3, Epe 37.">
+<link rel="canonical" href="https://edwagge.github.io/lagos-dumpsite-fire-tracker/">
+<meta property="og:title" content="Lagos Dumpsite Fire Tracker">
+<meta property="og:description" content="No satellite heat detected on the 3 monitored Lagos dumpsites in the last 30 days. Fire days on record since 1 Jan 2015: Olusosun 11, Solous (Igando) 3, Epe 37.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Lagos Dumpsite Fire Tracker", "description": "No satellite heat detected on the 3 monitored Lagos dumpsites in the last 30 days. Satellite (NASA FIRMS VIIRS) heat detections inside monitored Lagos dumpsite boundaries, 1 Jan 2015 to 17 Dec 2026.", "url": "https://edwagge.github.io/lagos-dumpsite-fire-tracker/", "dateModified": "2026-12-17T20:08+01:00", "spatialCoverage": "Lagos, Nigeria", "temporalCoverage": "2015-01-01/2026-12-17", "isBasedOn": "https://firms.modaps.eosdis.nasa.gov/", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://edwagge.github.io/lagos-dumpsite-fire-tracker/fires.csv"}, {"@type": "DataDownload", "encodingFormat": "application/geo+json", "contentUrl": "https://edwagge.github.io/lagos-dumpsite-fire-tracker/sites.geojson"}]}</script>
 <link rel="preload" href="fonts/newsreader-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="style.css">
@@ -54,17 +59,17 @@
   <div class="scroll">
   <table class="data" id="register">
    <caption class="sr">Site register</caption>
-   <thead><tr><th scope="col">Site</th><th scope="col">Area</th><th scope="col">Monitoring</th><th scope="col">Boundary source</th><th scope="col">Operating status</th><th scope="col" class="r">Fire days, 30 d</th><th scope="col" class="r">On record</th></tr></thead>
+   <thead><tr><th scope="col">Site</th><th scope="col">Area</th><th scope="col">Monitoring</th><th scope="col">Centre (lat, lon)</th><th scope="col">Boundary source</th><th scope="col">Operating status</th><th scope="col" class="r">Fire days, 30 d</th><th scope="col" class="r">On record</th></tr></thead>
    <tbody>
-<tr><th scope="row">Olusosun</th><td>Ojota</td><td>Active</td><td>OpenStreetMap way/591626786 (&quot;Olushosun Landfill&quot;, LAWMA)</td><td>Not verified</td><td class="num r">0</td><td class="num r">11</td></tr>
-<tr><th scope="row">Solous (Igando)</th><td>Igando</td><td>Active</td><td>OpenStreetMap way/705802151, unnamed polygon; identification not confirmed</td><td>Not verified</td><td class="num r">0</td><td class="num r">3</td></tr>
-<tr><th scope="row">Epe</th><td>Epe</td><td>Active</td><td>approximate circle (centred on satellite heat clusters)</td><td>Not verified</td><td class="num r">0</td><td class="num r">37</td></tr>
-<tr><th scope="row">Badagry</th><td>Badagry</td><td>Planned</td><td>No boundary yet</td><td>Not verified</td><td class="num r">—</td><td class="num r">—</td></tr>
-<tr><th scope="row">Owuelepe</th><td>Ikorodu</td><td>Planned</td><td>No boundary yet</td><td>Not verified</td><td class="num r">—</td><td class="num r">—</td></tr>
+<tr><th scope="row">Olusosun</th><td>Ojota</td><td>Active</td><td class="num"><a href="https://www.openstreetmap.org/?mlat=6.5946&amp;mlon=3.3775#map=16/6.5946/3.3775">6.5946, 3.3775</a></td><td>OpenStreetMap way/591626786 (&quot;Olushosun Landfill&quot;, LAWMA)</td><td>Not verified</td><td class="num r">0</td><td class="num r">11</td></tr>
+<tr><th scope="row">Solous (Igando)</th><td>Igando</td><td>Active</td><td class="num"><a href="https://www.openstreetmap.org/?mlat=6.5642&amp;mlon=3.2528#map=16/6.5642/3.2528">6.5642, 3.2528</a></td><td>OpenStreetMap way/705802151, unnamed polygon; identification not confirmed</td><td>Not verified</td><td class="num r">0</td><td class="num r">3</td></tr>
+<tr><th scope="row">Epe</th><td>Epe</td><td>Active</td><td class="num"><a href="https://www.openstreetmap.org/?mlat=6.6040&amp;mlon=3.9771#map=16/6.6040/3.9771">6.6040, 3.9771</a></td><td>approximate circle (centred on satellite heat clusters)</td><td>Not verified</td><td class="num r">0</td><td class="num r">37</td></tr>
+<tr><th scope="row">Badagry</th><td>Badagry</td><td>Planned</td><td class="num">—</td><td>No boundary yet</td><td>Not verified</td><td class="num r">—</td><td class="num r">—</td></tr>
+<tr><th scope="row">Owuelepe</th><td>Ikorodu</td><td>Planned</td><td class="num">—</td><td>No boundary yet</td><td>Not verified</td><td class="num r">—</td><td class="num r">—</td></tr>
    </tbody>
   </table>
   </div>
-  <p class="fine">Operating status (open, closed, under rehabilitation, with dates) is shown only when it can be sourced. None has been verified yet. Planned sites are listed but not monitored until a boundary is verified.</p>
+  <p class="fine">Operating status (open, closed, under rehabilitation, with dates) is shown only when it can be sourced. None has been verified yet. Planned sites are listed but not monitored until a boundary is verified. Boundaries as GeoJSON: <a href="sites.geojson">sites.geojson</a>. All detections: <a href="fires.csv">fires.csv</a>.</p>
  </section>
 
  <section aria-labelledby="log-h">
