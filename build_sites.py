@@ -10,9 +10,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BUFFER_M = 450
 ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
 
-def overpass(lat, lon):
+def overpass(lat, lon, q=None):
     import subprocess
-    q = f'[out:json][timeout:60];(way["landuse"="landfill"](around:3500,{lat},{lon});relation["landuse"="landfill"](around:3500,{lat},{lon}););out geom tags;'
+    q = q or f'[out:json][timeout:60];(way["landuse"="landfill"](around:3500,{lat},{lon});relation["landuse"="landfill"](around:3500,{lat},{lon}););out geom tags;'
     for url in ENDPOINTS:
         for _ in range(2):
             r = subprocess.run(["curl", "-4", "-sS", "--max-time", "90", "-A", "dumpsite-fire-tracker",
@@ -82,4 +82,16 @@ def main():
         feats.append(feature(s, "buffer", buf, source))
     json.dump({"type": "FeatureCollection", "features": feats}, open(os.path.join(HERE, "docs", "sites.geojson"), "w"))
 
-main()
+def list_all():
+    """print every OSM landfill / waste-disposal polygon in Lagos so a person can pick the right ones"""
+    q = '[out:json][timeout:90];(nwr["landuse"="landfill"](6.30,2.60,6.85,4.40);nwr["amenity"="waste_disposal"](6.30,2.60,6.85,4.40););out geom tags;'
+    for el in overpass(0, 0, q):
+        for r in rings(el):
+            p = Polygon(r); fwd, _ = metres_frame(p.centroid.y, p.centroid.x)
+            ha = transform(fwd, p).area / 1e4
+            t = el.get("tags", {})
+            print("LANDFILL", f'{el["type"]}/{el["id"]}', round(p.centroid.y, 4), round(p.centroid.x, 4), round(ha), "ha", t.get("name"), t.get("operator"), t.get("landuse") or t.get("amenity"))
+
+import sys
+if "--list" in sys.argv: list_all()
+else: main()

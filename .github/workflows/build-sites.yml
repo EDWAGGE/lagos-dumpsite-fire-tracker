@@ -11,6 +11,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install shapely
+      - run: python build_sites.py --list || true
       - run: python build_sites.py
       - run: python render_static.py
       - run: |
