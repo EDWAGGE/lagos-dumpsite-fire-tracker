@@ -65,14 +65,19 @@ def main():
                 pm = transform(fwd, p)
                 ha = pm.area / 1e4
                 if 3 <= ha <= 800:
-                    name = (el.get("tags", {}).get("name") or "").lower()
-                    cands.append((0 if s["osm_name"].lower() in name else 1,
+                    tags = el.get("tags", {})
+                    name = (tags.get("name") or "").lower()
+                    named = any(n.lower() in name for n in s.get("osm_name", []))
+                    label = f'OpenStreetMap {el["type"]}/{el["id"]}' + (
+                        f' ("{tags.get("name")}"' + (f', {tags["operator"]}' if tags.get("operator") else "") + ")"
+                        if named else ", unnamed polygon; identification not confirmed")
+                    cands.append((0 if named else 1,
                                   0 if pm.contains(Point(0, 0)) else 1,
-                                  pm.centroid.distance(Point(0, 0)), p, f'{el["type"]}/{el["id"]}', ha))
+                                  pm.centroid.distance(Point(0, 0)), p, label, ha))
         if cands:
             cands.sort(key=lambda c: c[:3])
-            best, source = cands[0][3], f"OpenStreetMap {cands[0][4]}"
-            print(s["name"], "OSM", cands[0][4], round(cands[0][5]), "ha, name-match" if cands[0][0] == 0 else "no name match")
+            best, source = cands[0][3], cands[0][4]
+            print(s["name"], cands[0][4], round(cands[0][5]), "ha")
         else:
             circle = Point(0, 0).buffer(s["radius_m"], 32)
             best, source = transform(inv, circle), "approximate circle (centred on satellite heat clusters)"
