@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is your generator really costing you?</title>
+<meta name="description" content="Enter your weekly petrol spend. See what your generator costs a year, what solar would cost, and whether your generator is placed safely.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="mark">Generator check</span>
+    <a class="top-link" href="#sources">Sources</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>What is your generator really costing you?</h1>
+    <p>Put in what you spend on petrol. The numbers below change as you type.</p>
+  </section>
+
+  <div class="layout">
+    <section class="card inputs" aria-label="Your generator">
+      <label class="field big" for="spend">
+        <span class="field-label">I spend on petrol</span>
+        <span class="field-row">
+          <span class="field-prefix">₦</span>
+          <input id="spend" inputmode="numeric" autocomplete="off" value="25,000">
+          <select id="period" aria-label="Period">
+            <option value="week" selected>per week</option>
+            <option value="day">per day</option>
+            <option value="month">per month</option>
+          </select>
+        </span>
+      </label>
+
+      <label class="field big" for="price">
+        <span class="field-label">Petrol price near me</span>
+        <span class="field-row">
+          <span class="field-prefix">₦</span>
+          <input id="price" inputmode="numeric" autocomplete="off" value="1,149">
+          <span class="field-suffix">per litre</span>
+        </span>
+        <span class="hint">NNPC Lagos pump price, 14 Dec 2026. Change it to what you actually pay.</span>
+      </label>
+
+      <div class="field">
+        <span class="field-label">What do you run on it?</span>
+        <ul class="appliances" id="appliances"></ul>
+      </div>
+
+      <div class="field">
+        <span class="field-label">Where does the generator sit?</span>
+        <div class="choices" id="placement" role="radiogroup" aria-label="Generator placement"></div>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="sleeping">
+        <span>It runs while people are sleeping</span>
+      </label>
+    </section>
+
+    <section class="results" id="r-top" aria-live="polite">
+      <div class="card result-main">
+        <p class="eyebrow">Your generator costs you about</p>
+        <p class="total"><span id="r-month">₦0</span><small> a month</small></p>
+        <dl class="lines">
+          <div><dt>Over a year</dt><dd id="r-year">₦0</dd></div>
+          <div><dt>Over five years</dt><dd id="r-five">₦0</dd></div>
+          <div><dt>Petrol you burn each month</dt><dd id="r-litres">0 litres</dd></div>
+          <div><dt>What each unit of power costs you</dt><dd id="r-kwh">₦0 per kWh</dd></div>
+        </dl>
+      </div>
+
+      <div class="card result-solar">
+        <p class="eyebrow">A solar and inverter setup for this load</p>
+        <p class="total green"><span id="s-cost">₦0</span></p>
+        <p class="payback" id="s-payback"></p>
+        <dl class="lines">
+          <div><dt>Solar panels</dt><dd id="s-panels"></dd></div>
+          <div><dt>Battery (lithium)</dt><dd id="s-battery"></dd></div>
+          <div><dt>Inverter</dt><dd id="s-inverter"></dd></div>
+          <div><dt>Fitting and cables</dt><dd id="s-install"></dd></div>
+          <div class="strong"><dt>Saved after five years</dt><dd id="s-save5"></dd></div>
+        </dl>
+        <p class="fine">An estimate, with real prices from the Sources section. A quote from an installer will differ. We assume you keep the generator for bad weeks and it covers about 10% of your power.</p>
+      </div>
+
+      <div class="card risk" id="risk">
+        <p class="eyebrow">Is your generator placed safely?</p>
+        <p class="risk-level" id="risk-level"></p>
+        <p id="risk-text"></p>
+        <ul class="risk-tips" id="risk-tips"></ul>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="quote">Get a solar quote</button>
+        <button class="btn" id="share">Share this result</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="facts" aria-labelledby="facts-h">
+    <h2 id="facts-h">Why the placement question matters</h2>
+    <p class="lede">Carbon monoxide has no smell and no colour. People die in their sleep without waking up. Nobody in Nigeria keeps a proper count of these deaths, so we started one from news reports.</p>
+    <figure>
+      <figcaption>
+        <strong>Generator-fume deaths we found reported in Nigerian news, 2024 to mid-2026</strong>
+        <span>Number of people who died, by state</span>
+      </figcaption>
+      <div id="chart" class="chart" role="img" aria-label="Bar chart of reported generator fume deaths by state"></div>
+      <p class="fine" id="chart-note"></p>
+    </figure>
+  </section>
+
+  <section class="sources" id="sources">
+    <h2>Where the numbers come from</h2>
+    <ul>
+      <li><strong>Petrol, ₦1,149 a litre in Lagos:</strong> <a href="https://www.legit.ng/business-economy/energy/1746560-nnpc-announces-petrol-prices-lagos-abuja-5-states">NNPC pump price reported by Legit.ng, 14 December 2026</a>. Dangote and Pinnacle depot prices that week were ₦1,082 and ₦1,084 (<a href="https://allafrica.com/stories/202612150195.html">AllAfrica, 15 December 2026</a>). Pump prices move often, so check yours.</li>
+      <li><strong>Solar and inverter prices:</strong> the 5kVA system breakdown in <a href="https://solardecide.pages.dev/blog/5kva-solar-system-cost-nigeria-2026">SolarDecide, April 2026</a>: panels about ₦280 a watt, a 9.6kWh lithium battery ₦480,000, a 5kVA inverter ₦550,000 to ₦900,000, fitting ₦120,000 to ₦200,000. One source only, and prices vary by about 10% between cities.</li>
+      <li><strong>Fuel burned per unit of power:</strong> we assume 0.7 litres of petrol per kWh, which is typical for a small generator that is not fully loaded. Yours may be between 0.5 and 1.0. This is our assumption, not a measurement.</li>
+      <li><strong>Solar output:</strong> 4 hours of full sun a day for Lagos, with 22% lost in cables, heat and the inverter. Also an assumption.</li>
+      <li><strong>Safe distance:</strong> the US Consumer Product Safety Commission tells people to keep a portable generator at least 20 feet (about 6 m) from the house, windows, doors and vents. <a href="https://www.cpsc.gov/s3fs-public/Portable-Generator-Safety-Alert-2017_5123.pdf">CPSC safety alert (PDF)</a>.</li>
+      <li><strong>Deaths chart:</strong> a pilot search of Nigerian news, nine incidents. In four of them the cause was suspected or not yet confirmed. News misses many deaths, so the true number is higher. <a href="generator_fume_deaths_pilot.csv">Download the list</a>.</li>
+    </ul>
+  </section>
+</main>
+
+<a class="sticky" id="sticky" href="#r-top"><span><small>Generator costs you</small><b id="st-month">₦0</b> a month</span><span class="st-go">See full result ↓</span></a>
+<footer class="foot"><div class="wrap">Built in Lagos. The calculator keeps nothing: your numbers stay on your phone.</div></footer>
+
+<dialog id="lead">
+  <form method="dialog" id="lead-form">
+    <h3>Get a solar quote</h3>
+    <p>Installers will see the numbers from your result, plus the details you add here.</p>
+    <label>Your name <input name="name" required autocomplete="name"></label>
+    <label>Phone or WhatsApp number <input name="phone" required inputmode="tel" autocomplete="tel"></label>
+    <label>Area in Lagos <input name="area" required placeholder="e.g. Ikorodu, Surulere"></label>
+    <div class="dlg-actions">
+      <button class="btn" value="cancel" formnovalidate>Cancel</button>
+      <button class="btn primary" id="lead-send" value="default">Send on WhatsApp</button>
+    </div>
+    <p class="fine" id="lead-note"></p>
+  </form>
+</dialog>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

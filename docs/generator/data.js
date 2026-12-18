@@ -1,0 +1,1 @@
+window.FUME_DEATHS={"incidents": 9, "unconfirmed": 3, "by_state": [{"state": "Abia", "deaths": 11}, {"state": "Rivers", "deaths": 8}, {"state": "Bayelsa", "deaths": 7}, {"state": "Place not given", "deaths": 5}, {"state": "Borno", "deaths": 4}, {"state": "Cross River", "deaths": 2}, {"state": "Ogun", "deaths": 1}]};
